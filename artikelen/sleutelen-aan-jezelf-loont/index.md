@@ -20,7 +20,6 @@ description: "Persoonsvorming als geleide zelfzorg — over Taylor, Lacan, Slote
     <div class="essay-actions">
       <a class="button primary" href="/assets/pdf/sleutelen-aan-jezelf-loont.pdf">Download als PDF</a>
       <button class="button" type="button" onclick="window.print()">Print</button>
-      <button class="button read-toggle" type="button" id="readToggle">Leesmodus</button>
       <a class="button" href="/onze-werkwijze/pep/">Lees over PEP</a>
     </div>
 
@@ -157,17 +156,3 @@ description: "Persoonsvorming als geleide zelfzorg — over Taylor, Lacan, Slote
 
   </article>
 </section>
-
-<script>
-  (function(){
-    const page = document.querySelector('.essay-page');
-    const btn  = document.getElementById('readToggle');
-    if(!page || !btn) return;
-    const saved = localStorage.getItem('itf_reading_mode');
-    if(saved === 'on') page.classList.add('reading');
-    btn.addEventListener('click', function(){
-      page.classList.toggle('reading');
-      localStorage.setItem('itf_reading_mode', page.classList.contains('reading') ? 'on' : 'off');
-    });
-  })();
-</script>
