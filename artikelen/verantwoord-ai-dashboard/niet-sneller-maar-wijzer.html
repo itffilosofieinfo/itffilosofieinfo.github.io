@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niet sneller — maar wijzer | Instituut voor Toegepaste Filosofie</title>
+<style>
+  :root {
+    --ink: #1c1a17;
+    --paper: #faf7f2;
+    --paper-dim: #f1ece3;
+    --line: #ddd3c4;
+    --accent: #7a2e2e;
+    --accent-soft: #f0dede;
+    --green: #3f6d4e;
+    --green-bg: #e7f0ea;
+    --amber: #9c6b1f;
+    --amber-bg: #f6ecd8;
+    --red: #a13d34;
+    --red-bg: #f7e3e0;
+    --muted: #6b6255;
+    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    --sans: 'Helvetica Neue', Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    line-height: 1.65;
+    font-size: 18px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 100px; }
+  header.top {
+    background: var(--paper-dim);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 24px;
+    font-family: var(--sans);
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .hero {
+    padding: 64px 0 32px;
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 40px;
+  }
+  .eyebrow {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  h1.title {
+    font-size: 46px;
+    line-height: 1.08;
+    margin: 0 0 14px;
+    font-weight: 400;
+  }
+  .subtitle {
+    font-family: var(--sans);
+    font-size: 18px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .meta {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  nav.toc {
+    background: var(--paper-dim);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 26px 30px;
+    margin-bottom: 56px;
+    font-family: var(--sans);
+  }
+  nav.toc h2 {
+    font-family: var(--sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 15px;
+    columns: 1;
+  }
+  nav.toc li { margin-bottom: 6px; }
+  nav.toc a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  nav.toc a:hover { border-bottom-color: var(--accent); }
+
+  section { margin-bottom: 56px; }
+  h2 {
+    font-size: 30px;
+    font-weight: 400;
+    margin: 0 0 22px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 21px; font-weight: 700; margin: 30px 0 10px; }
+  p { margin: 0 0 18px; }
+  strong { font-weight: 700; }
+
+  blockquote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--accent);
+    border-left: 3px solid var(--accent);
+    margin: 32px 0;
+    padding: 4px 0 4px 24px;
+  }
+
+  .callout {
+    font-family: var(--sans);
+    font-size: 15px;
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  /* Dashboard */
+  .dashboard {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 6px;
+    padding: 32px;
+    margin: 24px 0 36px;
+  }
+  .dashboard h4 {
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 12px;
+    color: #cbbfa8;
+    margin: 0 0 4px;
+  }
+  .dashboard .dsub {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: #a89d8a;
+    margin-bottom: 26px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .kpi {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 4px;
+    padding: 16px;
+    font-family: var(--sans);
+  }
+  .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: #b9ae9a; margin-bottom: 8px; }
+  .kpi .value { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+  .kpi .thresh { font-size: 12px; color: #94897a; }
+  .kpi.ok .value { color: #8fd19e; }
+  .kpi.warn .value { color: #e8c778; }
+  .kpi.alert .value { color: #e08a7d; }
+
+  .metric-block { font-family: var(--sans); margin-bottom: 22px; }
+  .metric-block .mtitle { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #cbbfa8; margin-bottom: 12px; }
+  .bar-row { display: flex; align-items: center; margin-bottom: 8px; font-size: 14px; }
+  .bar-label { width: 230px; flex-shrink: 0; color: #d8cfc0; }
+  .bar-track { flex-grow: 1; background: rgba(255,255,255,0.1); border-radius: 3px; height: 10px; margin: 0 12px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-fill.good { background: #6fbf85; }
+  .bar-fill.warn { background: #e0b45a; }
+  .bar-fill.bad { background: #d97b6c; }
+  .bar-val { width: 44px; text-align: right; font-weight: 700; color: #f1ead d; color: #f1ead9; }
+  .thresh-note { font-size: 12px; color: #94897a; margin-top: 4px; }
+
+  .gates { display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--sans); }
+  .gate {
+    flex: 1 1 auto;
+    min-width: 130px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .gate.missing { border-color: #d97b6c; background: rgba(217,123,108,0.12); }
+  .dash-source { font-family: var(--sans); font-size: 12px; color: #8a8070; margin-top: 22px; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 14px; }
+
+  /* Case cards */
+  .cases { display: grid; gap: 16px; margin: 24px 0; }
+  .case {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px 24px;
+    background: white;
+  }
+  .case h4 {
+    font-family: var(--sans);
+    margin: 0 0 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .case.mask h4 { color: var(--red); }
+  .case.embrace h4 { color: var(--amber); }
+  .case.complement h4 { color: var(--green); }
+  .case p { margin: 0; font-size: 16px; }
+
+  /* Trait displacement */
+  .traits { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+  .trait { background: var(--paper-dim); border-radius: 4px; padding: 16px 18px; }
+  .trait .tname { font-family: var(--sans); font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--accent); }
+  .trait p { margin: 0; font-size: 15px; }
+
+  /* Questionnaire */
+  .qgroup { margin-bottom: 30px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .qgroup-head {
+    background: var(--paper-dim);
+    font-family: var(--sans);
+    font-weight: 700;
+    padding: 12px 20px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.q { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 14.5px; }
+  table.q td { padding: 14px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.q tr:last-child td { border-bottom: none; }
+  table.q td.qtext { width: 68%; }
+  table.q td.qscale { width: 32%; white-space: nowrap; text-align: right; color: var(--muted); }
+  .scale-dots { display: inline-flex; gap: 6px; vertical-align: middle; }
+  .scale-dots span {
+    width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--line);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted);
+  }
+  .qid { font-weight: 700; color: var(--accent); margin-right: 6px; }
+
+  .scoring {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; font-family: var(--sans); font-size: 14px; margin: 20px 0;
+  }
+  .score-cell { padding: 12px; border-radius: 4px; text-align: center; }
+  .score-cell.s1 { background: var(--green-bg); color: var(--green); }
+  .score-cell.s2 { background: var(--amber-bg); color: var(--amber); }
+  .score-cell.s3 { background: #f9e6d8; color: #a15a2c; }
+  .score-cell.s4 { background: var(--red-bg); color: var(--red); }
+
+  .lit { font-family: var(--sans); font-size: 14px; color: var(--muted); }
+  .lit ol { padding-left: 20px; }
+  .lit li { margin-bottom: 8px; }
+
+  footer.foot {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    margin-top: 60px;
+  }
+
+  @media (max-width: 640px) {
+    h1.title { font-size: 32px; }
+    .kpi-row { grid-template-columns: 1fr 1fr; }
+    .traits { grid-template-columns: 1fr; }
+    .bar-label { width: 140px; font-size: 12px; }
+    table.q td.qtext { width: 100%; display: block; }
+    table.q td.qscale { width: 100%; display: block; text-align: left; margin-top: 8px; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">Instituut voor Toegepaste Filosofie · Artikelen</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">AI, werk &amp; organisatie</div>
+    <h1 class="title">Niet sneller — maar wijzer</h1>
+    <p class="subtitle">Over AI, de adoptie-illusie en wat we eigenlijk zouden moeten meten</p>
+    <p class="meta">Instituut voor Toegepaste Filosofie</p>
+  </div>
+
+  <nav class="toc">
+    <h2>In dit artikel</h2>
+    <ol>
+      <li><a href="#adoptie-illusie">De adoptie-illusie</a></li>
+      <li><a href="#identiteit">De identiteitsvraag die iedereen overslaat</a></li>
+      <li><a href="#reflexen">Twee reflexen</a></li>
+      <li><a href="#niveaus">Vier niveaus</a></li>
+      <li><a href="#reageren">Hoe mensen werkelijk reageren op AI</a></li>
+      <li><a href="#slowai">Slow AI, en wat AI met je karakter doet</a></li>
+      <li><a href="#verandert">Wat AI werkelijk verandert</a></li>
+      <li><a href="#mechanismen">Nieuwe mechanismen</a></li>
+      <li><a href="#dashboard">Het dashboard</a></li>
+      <li><a href="#ontbrekend">Drie ontbrekende dimensies</a></li>
+      <li><a href="#vragenlijst">De meetbare vragenlijst</a></li>
+      <li><a href="#vertragen">Vertragen</a></li>
+      <li><a href="#literatuur">Literatuur</a></li>
+    </ol>
+  </nav>
+
+  <section id="adoptie-illusie">
+    <h2>De adoptie-illusie</h2>
+    <p>Bijna elke organisatie die ik spreek, gebruikt inmiddels AI. Bijna geen enkele weet of ze het ook <em>goed</em> doet. Niet efficiënter. Niet sneller. Goed.</p>
+    <p>Wat me opvalt, in ziekenhuizen, bij beleidsorganisaties, op HR-afdelingen, is steeds hetzelfde patroon. Adoptie is hoog. Kritische evaluatie van de output blijft ver achter. Veel professionals gebruiken de tools. Een veel kleiner deel stelt wat eruit komt ook echt ter discussie.</p>
+    <p>Die kloof noem ik de <strong>adoptie-illusie</strong>. Hoe groter het gebruik zonder kritisch oordeel, hoe groter het risico. AI helpt dan niet meer. Het vervangt ongemerkt het oordeel van mensen die het eigenlijk beter weten.</p>
+    <blockquote>Als je alleen meet wat makkelijk meetbaar is, organiseer je precies dat gedrag.</blockquote>
+  </section>
+
+  <section id="identiteit">
+    <h2>De identiteitsvraag die iedereen overslaat</h2>
+    <p>Ik las onlangs een interview met econoom Daniel Susskind, en er bleef één ding aan me hangen. Hij vertelde over Amerikaanse industriearbeiders die hun baan zijn kwijtgeraakt. Er is werk voor ze, in de zorg, in het onderwijs. Ze willen het niet. En dat is geen kwestie van loon. Het is een identiteitskwestie.</p>
+    <p>Zijn voorbeeld uit Zuid-Korea vind ik nog treffender. Zestig procent van de werklozen daar is hoogopgeleid, drie keer zoveel als in het Verenigd Koninkrijk. Er zíjn banen. Alleen niet voor wat deze mensen, na een moordend onderwijstraject, willen zijn.</p>
+    <p>Dit is precies waar de meeste AI-adoptietrajecten de plank misslaan. Ze zijn opgezet als een skills-probleem: leer mensen de tool, organiseer een training, wijs een paar early adopters aan, en de rest volgt vanzelf. Maar een rol accepteren is iets anders dan een rol kunnen uitvoeren. Iemand die zijn hele vakmanschap heeft opgebouwd rond zelf beoordelen, zelf doorgronden, zelf verantwoorden, wordt niet enthousiast van een rol waarin hij vooral toezicht houdt op wat een algoritme al heeft beslist. Niet omdat hij het niet zou kunnen leren. Omdat het niet meer is wie hij dacht te zijn.</p>
+    <p>Dat is de adoptie-illusie op zijn scherpst: je kunt gebruikscijfers laten stijgen zonder ooit te vragen of iemand zich nog herkent in het werk dat overblijft.</p>
+    <div class="callout"><strong>De vraag is dus niet alleen</strong> welke vaardigheden mensen nodig hebben om met AI te werken. De vraag is: welke identiteit bieden we mensen eigenlijk aan in een organisatie die zich rond AI herstructureert? En wie mag daar eigenlijk over meepraten?</div>
+  </section>
+
+  <section id="reflexen">
+    <h2>Twee reflexen — en een keuze</h2>
+    <p>Achter elk AI-initiatief schuilt een impliciete keuze. Organisaties kunnen AI inzetten om de dingen sneller te doen, of om de goede dingen te doen. Beide zijn nodig. Zonder bewust tegenwicht wint bijna altijd het eerste.</p>
+    <p>Technologie versnelt wat er al is. Als snelheid de norm wordt, verschuift zorgvuldigheid naar de achtergrond. Als systemen leidend worden, verschuift verantwoordelijkheid. Als output centraal staat, raakt betekenis uit beeld.</p>
+    <p>Een dashboard dat dit bewaakt is daarom geen technisch controlemiddel. Het is een manier om de <strong>morele ruimte van professionals</strong> te beschermen — de ruimte om te twijfelen, af te wijken, en verantwoording te nemen.</p>
+  </section>
+
+  <section id="niveaus">
+    <h2>Vier niveaus: van symptoom naar betekenis</h2>
+    <p>Om AI écht te beoordelen, moeten we anders meten. Niet alleen output, ook wat AI doet met professionals, met besluitvorming en met publieke waarden. Vier niveaus helpen daarbij. De meeste organisaties blijven hangen op het eerste. De interessante vragen zitten daarboven.</p>
+
+    <h3>1. Operationeel — wat gebeurt er nu?</h3>
+    <p>Werkt het systeem? Hoe vaak zitten er fouten in? Hoeveel tijd besparen we? Dit is wat organisaties al meten, en terecht. Maar een lage foutmarge garandeert niets als tegelijk het kritisch oordeel verdwijnt. Let ook op <em>workslop</em>: AI-output van onvoldoende kwaliteit die handmatige correctie vereist, waardoor de beloofde tijdwinst alsnog wegvloeit.</p>
+
+    <h3>2. Tactisch — blijft het professioneel oordeel overeind?</h3>
+    <p>Wijken mensen nog af van AI-advies? Durven ze te corrigeren? Waar gaat tijdwinst eigenlijk naartoe? Hier ontstaan de eerste sluipende risico's: <strong>automation bias</strong>, waarbij professionals bij twijfelgevallen juist minder van hun eigen oordeel afgaan, precies waar dat het meest nodig is. En de <strong>intensiveringsval</strong>: tijdwinst wordt niet omgezet in ruimte, maar in meer taken.</p>
+
+    <h3>3. Strategisch — wat bouwen we op, of af?</h3>
+    <p>Ontwikkelen professionals zich nog? Blijft er ruimte om het vak te leren? Een klassiek risico: AI neemt routinetaken over, maar dat zijn juist de taken waarmee mensen het vak leren. Wat vandaag efficiënt lijkt, is morgen misschien een tekort aan expertise.</p>
+
+    <h3>4. Normatief — doen we nog het goede?</h3>
+    <p>Dit niveau wordt het minst gemeten en is tegelijk het belangrijkste. Draagt AI bij aan rechtvaardigheid? Blijft professioneel oordeel leidend? <strong>Moral distress</strong>, weten wat goed is maar het niet kunnen doen door systeembeperkingen, is de sterkste verborgen voorspeller van uitstroom.</p>
+  </section>
+
+  <section id="reageren">
+    <h2>Hoe mensen werkelijk reageren op AI</h2>
+    <p>Onderzoekers Anne-Sophie Mayer, Elmira van den Broek en Tomislav Karačić volgden jarenlang medewerkers in banken, recruitment en biotechnologie, en beschreven in Harvard Business Review wat er gebeurt zodra mensen AI-beslissingen moeten uitleggen die ze zelf niet hebben genomen. Hun bevinding is precies waarom een dashboard alleen niet volstaat: mensen reageren niet uniform, en de manier waaróp ze reageren, bepaalt of AI-adoptie iets versterkt of ondermijnt.</p>
+
+    <div class="cases">
+      <div class="case mask">
+        <h4>Maskeren — een Duitse bank</h4>
+        <p>Kredietverstrekkers kregen een AI-systeem dat leningen volledig automatisch afwees of goedkeurde, met summiere technische uitleg die vaak niet aansloot bij hun eigen vakkennis. In plaats van hun verwarring toe te geven, maskeerden ze het systeem: ze gaven klanten vertrouwde, plausibele verklaringen die niets met de echte AI-logica te maken hadden. Klanten voelden de onzekerheid aan, verloren vertrouwen, en sommigen stapten over naar een concurrent.</p>
+      </div>
+      <div class="case embrace">
+        <h4>Omarmen — een internationaal consumentenbedrijf</h4>
+        <p>Recruiters omarmden een nieuw AI-selectie-instrument om hun positie tegenover kritische hiring managers te versterken. Naarmate het systeem zelfstandiger ging ogen, werd hun eigen bijdrage onzichtbaar. Hun expertise bleef essentieel, maar kreeg geen erkenning meer.</p>
+      </div>
+      <div class="case complement">
+        <h4>Aanvullen — een biotechbedrijf</h4>
+        <p>Zaadexperts kregen toegang tot de onderliggende data van een AI-sorteersysteem, wekelijks contact met de ontwikkelaars, en een eigen imaging lab om patronen te bestuderen. Zij bouwden nieuwe, zichtbare expertise op: niet het maken van de beslissing, maar het betekenisvol maken ervan.</p>
+      </div>
+    </div>
+
+    <p>Het verschil tussen deze drie bedrijven zat niet in de mensen. Het zat in de structuur: kregen medewerkers toegang, tijd en een leerloop, of niet? Dat is precies waarom je in een organisatie niet alleen moet meten of AI wordt gebruikt, maar of er een structurele plek is waar mensen kunnen leren, twijfelen en corrigeren.</p>
+  </section>
+
+  <section id="slowai">
+    <h2>Slow AI, en wat AI met je karakter doet</h2>
+    <p>Er is een naam voor de houding die dit alles vraagt: <strong>Slow AI</strong>. Het concept is ontwikkeld door de Schotse onderzoeker Sam Illingworth, die het omschrijft als weten wanneer je AI gebruikt, en wanneer je het gewoon met rust laat.</p>
+    <p>Illingworth beschreef onlangs een onderzoek onder tweeëntwintig professionals in de zorg en het leger, mensen voor wie een verkeerde beslissing een ramp is in plaats van een ongemak. Wat bleek: AI verandert niet alleen hún taken, maar de eigenschappen waarmee ze beslissen: empathie, verantwoordelijkheidsgevoel, kritisch denken, risicotolerantie, vertrouwen in het eigen oordeel.</p>
+    <p>De onderzoekers noemen dit <strong>trait displacement</strong> en beschrijven vijf mechanismen die eraan bijdragen:</p>
+
+    <div class="traits">
+      <div class="trait"><div class="tname">Afstand</div><p>Het instrument legt een laag tussen jou en waar je over beslist, waardoor een patiënt een risicopercentage wordt.</p></div>
+      <div class="trait"><div class="tname">Abstractie</div><p>De situatie komt al opgeruimd binnen, in cijfers en categorieën. Je redeneert over een dashboard, niet over de werkelijkheid.</p></div>
+      <div class="trait"><div class="tname">Vermeende minderwaardigheid</div><p>Hoe vaker het systeem gelijk heeft, hoe kleiner je eigen vertrouwen wordt, tot je stopt met tegenspreken.</p></div>
+      <div class="trait"><div class="tname">De extra partij</div><p>Er is nu een systeem in de kamer om te raadplegen, mee eens te zijn, of de schuld te geven. Het gewicht van een keuze verspreidt zich.</p></div>
+      <div class="trait"><div class="tname">Scapegoating</div><p>Zolang er een systeem in de lus zit, is er altijd iets anders om verantwoordelijk voor te houden. Verantwoordelijkheid verdwijnt niet — ze voelt alleen niet meer van jou.</p></div>
+    </div>
+
+    <p>Geen van deze vijf voelt dramatisch op het moment zelf. Er is geen instant waarop je jezelf voelt veranderen. Alleen een langzame verschuiving, één gemakkelijke beslissing per keer. Dat is precies wat de adoptie-illusie zo lastig te herkennen maakt: het dashboard kan groen blijven terwijl dit onderhuids gebeurt.</p>
+
+    <p>Er is ook goed nieuws, en het komt uit ander onderzoek. Judy Hanwen Shen en Alex Tamkin, onderzoekers verbonden aan Anthropics Fellows-programma, lieten tweeënvijftig developers een nieuwe programmeertaal leren, deels met AI, deels zonder. De groep met AI scoorde gemiddeld zeventien procent lager op begrip. Maar binnen die groep waren er drie manieren van werken die net zo goed scoorden als de groep zonder AI: mensen die AI alleen conceptuele vragen stelden en zelf bleven coderen; mensen die code én uitleg tegelijk opvroegen en het instrument als tutor behandelden in plaats van als opdrachtnemer; en mensen die AI eerst liet genereren, maar pas verder gingen zodra ze zelf snapten waarom.</p>
+
+    <p>Wat deze drie patronen gemeen hebben: de cognitieve inspanning bleef bij de mens. Wie alles direct overliet aan AI, was het snelst, en leerde het minst.</p>
+
+    <blockquote>Zou ik dit, de volgende keer, ook zonder AI kunnen?</blockquote>
+    <p>Shen en Tamkin geven er deze simpele diagnostische vraag bij, die zich moeiteloos laat vertalen naar elke organisatie. Is het antwoord ja, dan heb je AI gebruikt om te leren. Is het antwoord nee, dan heb je AI gebruikt om leren te vermijden.</p>
+  </section>
+
+  <section id="verandert">
+    <h2>Wat AI werkelijk verandert</h2>
+    <p>AI verandert niet alleen wat we doen. Het verandert wat we als goed werk gaan zien.</p>
+    <p>Filosoof Charles Taylor zou dit een verschuiving in onze morele horizon noemen: niet alleen ons gedrag verandert, ook onze maatstaf voor wat telt. Karl Weick zou het een sensemaking-probleem noemen: als het systeem altijd klopt, verleren we hoe we zelf betekenis geven aan complexe situaties. En Michel Foucault zou wijzen op de normaliserende werking van algoritmen: wat het systeem als normaal markeert, wordt gaandeweg de norm.</p>
+  </section>
+
+  <section id="mechanismen">
+    <h2>Nieuwe mechanismen</h2>
+    <p>In HR-afdelingen, beleidsorganisaties en uitvoeringsinstanties zie ik telkens dezelfde mechanismen, onder andere namen.</p>
+    <p><strong>Moral distress in HR en overheid:</strong> een HR-professional die tegen een AI-selectiescore in wil gaan, maar daarvoor geen ruimte voelt. Een beleidsmedewerker die twijfelt aan een modeluitkomst, maar geen taal heeft om dat te benoemen.</p>
+    <p><strong>Automation bias in beleid:</strong> een advies dat wordt overgenomen zonder tegenspraak omdat het model het ook zegt. Een verzuimanalyse die als feit wordt behandeld, terwijl het een voorspelling is.</p>
+    <p><strong>De intensiveringsval in de publieke sector:</strong> AI maakt snellere verslaglegging mogelijk, maar de ruimte die vrijkomt, wordt gevuld met meer beleid, meer rapportages, meer verantwoording.</p>
+    <p>De vraag is niet of dit in jouw organisatie speelt. De vraag is: zie je het al?</p>
+  </section>
+
+  <section id="dashboard">
+    <h2>Het Verantwoord AI-Adoptie Dashboard</h2>
+    <p>Het dashboard hieronder toont niet hoeveel AI wordt gebruikt, maar hoe. De getallen zijn illustratief, de structuur is direct toepasbaar.</p>
+
+    <div class="dashboard">
+      <h4>Verantwoord AI-Adoptie Dashboard</h4>
+      <div class="dsub">Niet hoeveel — maar hoe wordt AI gebruikt?</div>
+
+      <div class="kpi-row">
+        <div class="kpi warn"><div class="label">AI-geletterdheid</div><div class="value">61%</div><div class="thresh">drempel: &gt;70%</div></div>
+        <div class="kpi ok"><div class="label">Augmentatie-ratio</div><div class="value">72%</div><div class="thresh">boven drempel</div></div>
+        <div class="kpi ok"><div class="label">Human override-rate</div><div class="value">34%</div><div class="thresh">gezond: 20–50%</div></div>
+        <div class="kpi alert"><div class="label">Bias-alert</div><div class="value">ACTIEF</div><div class="thresh">actie vereist</div></div>
+      </div>
+
+      <div class="metric-block">
+        <div class="mtitle">Kwaliteit van gebruik</div>
+        <div class="bar-row"><div class="bar-label">Directe acceptatie (geen toets)</div><div class="bar-track"><div class="bar-fill bad" style="width:61%"></div></div><div class="bar-val">61% ↑</div></div>
+        <div class="bar-row"><div class="bar-label">Scaffolding (vraagt naar aannames)</div><div class="bar-track"><div class="bar-fill warn" style="width:27%"></div></div><div class="bar-val">27%</div></div>
+        <div class="bar-row"><div class="bar-label">Actieve verificatie</div><div class="bar-track"><div class="bar-fill good" style="width:48%"></div></div><div class="bar-val">48%</div></div>
+        <div class="thresh-note">Drempel: directe acceptatie &lt;40% · scaffolding &gt;50%</div>
+      </div>
+
+      <div class="metric-block">
+        <div class="mtitle">Menselijk eigenaarschap</div>
+        <div class="bar-row"><div class="bar-label">Override-rate</div><div class="bar-track"><div class="bar-fill good" style="width:34%"></div></div><div class="bar-val">34%</div></div>
+        <div class="bar-row"><div class="bar-label">Gedocumenteerde rationale bij override</div><div class="bar-track"><div class="bar-fill good" style="width:79%"></div></div><div class="bar-val">79%</div></div>
+        <div class="bar-row"><div class="bar-label">Medewerkers die AI actief informeren</div><div class="bar-track"><div class="bar-fill good" style="width:68%"></div></div><div class="bar-val">68%</div></div>
+      </div>
+
+      <div class="metric-block">
+        <div class="mtitle">Professioneel oordeel</div>
+        <div class="bar-row"><div class="bar-label">Unaided baseline (zonder AI)</div><div class="bar-track"><div class="bar-fill warn" style="width:58%"></div></div><div class="bar-val">58%</div></div>
+        <div class="bar-row"><div class="bar-label">Metacognitie-kalibratie</div><div class="bar-track"><div class="bar-fill good" style="width:71%"></div></div><div class="bar-val">71%</div></div>
+        <div class="thresh-note">Alarm als unaided baseline &lt;50% — cognitieve uitholling</div>
+      </div>
+
+      <div class="metric-block">
+        <div class="mtitle">Fairness &amp; bias</div>
+        <div class="bar-row"><div class="bar-label">Geslachtsdispariteit</div><div class="bar-track"><div class="bar-fill bad" style="width:18%"></div></div><div class="bar-val">18% ⚠</div></div>
+        <div class="bar-row"><div class="bar-label">Etnische dispariteit</div><div class="bar-track"><div class="bar-fill good" style="width:11%"></div></div><div class="bar-val">11%</div></div>
+        <div class="bar-row"><div class="bar-label">Leeftijdsdispariteit</div><div class="bar-track"><div class="bar-fill good" style="width:6%"></div></div><div class="bar-val">6%</div></div>
+        <div class="thresh-note">Drempel: &gt;15% per dimensie = STOP</div>
+      </div>
+
+      <div class="metric-block">
+        <div class="mtitle">Slow AI Gates</div>
+        <div class="gates">
+          <div class="gate">Gate 1 · Intentie</div>
+          <div class="gate">Gate 2 · Transparantie</div>
+          <div class="gate">Gate 3 · Accountability</div>
+          <div class="gate missing">Gate 4 · Normatieve review<br>⚠ niet uitgevoerd dit kwartaal</div>
+        </div>
+      </div>
+
+      <div class="dash-source">Drempelwaarden gebaseerd op: Obermeyer et al. (bias 15%) · Slow AI / Illingworth · Cognitive Agency Surrender, Xu et al. 2026 · CSET automation bias (2024) — getallen illustratief</div>
+    </div>
+  </section>
+
+  <section id="ontbrekend">
+    <h2>Drie ontbrekende dimensies</h2>
+    <p>Het dashboard meet gedrag. Maar wie het eerlijk wil invullen, moet drie dimensies toevoegen die AI-tools zelf niet registreren, en die het verschil maken tussen een groene score en een gezonde organisatie.</p>
+
+    <h3>1. De adoptie-illusie als zelfstandige indicator</h3>
+    <p>De kloof tussen directe acceptatie en scaffolding verdient een eigen plek. Een organisatie met 80% gebruik en 15% scaffolding heeft een groter probleem dan een organisatie met 50% gebruik en 45% scaffolding.</p>
+
+    <h3>2. Psychologische veiligheid om af te wijken</h3>
+    <p>Een override-rate van 34% zegt niets als mensen zich niet veilig voelen om af te wijken. Dat is een cultuurvraag, geen systeemvraag, en precies daarom ontbreekt hij in elk dashboard.</p>
+
+    <h3>3. Moral distress als vroeg signaal</h3>
+    <p>Weten wat goed is maar het niet kunnen doen door systeembeperkingen is de sterkste verborgen voorspeller van uitstroom. Geen enkel AI-platform registreert dit. Alleen een directe vraag aan professionals legt bloot waar de morele ruimte onder druk staat.</p>
+  </section>
+
+  <section id="vragenlijst">
+    <h2>De meetbare vragenlijst: Verantwoord AI-gebruik</h2>
+    <p>Deze vragenlijst vertaalt de domeinen van het dashboard, inclusief de drie ontbrekende dimensies en de identiteitsvraag, naar concrete vragen. Bedoeld voor kwartaalse, anonieme afname, tien tot vijftien minuten, met een score per domein.</p>
+    <p style="font-size:15px; color:var(--muted)">Beantwoord elke vraag op een schaal van 1 (nooit / helemaal niet) tot 5 (altijd / volledig). Geen goede of foute antwoorden. De uitkomst is bedoeld als teamgesprek, niet als beoordeling van individuen.</p>
+
+    <div class="qgroup">
+      <div class="qgroup-head">Domein A — Kwaliteit van gebruik (adoptie-illusie index)</div>
+      <table class="q">
+        <tr><td class="qtext"><span class="qid">A1</span>Wanneer ik een AI-tool gebruik voor een inhoudelijke taak, beoordeel ik de output kritisch voordat ik er iets mee doe.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">A2</span>Ik vraag mij af welke aannames of patronen aan de basis liggen van een AI-aanbeveling, in plaats van alleen het eindadvies over te nemen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">A3</span>Als ik tijdwinst boek door AI-gebruik, gebruik ik die ruimte voor verdieping of reflectie — niet alleen voor méér taken.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">A4</span>Ik kan aangeven bij welke typen taken ik AI <em>niet</em> inzet — en waarom.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+      </table>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-head">Domein B — Menselijk eigenaarschap (override &amp; accountability)</div>
+      <table class="q">
+        <tr><td class="qtext"><span class="qid">B1</span>Als ik het niet eens ben met een AI-aanbeveling, wijk ik er ook daadwerkelijk van af — en leg ik dat vast.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">B2</span>Ik voel mij verantwoordelijk voor de uitkomst van een besluit dat (mede) door AI is ondersteund.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">B3</span>Ik weet wie in mijn organisatie aanspreekbaar is als een AI-systeem een fout maakt of een onrechtvaardig resultaat geeft.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+      </table>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-head">Domein C — Psychologische veiligheid</div>
+      <table class="q">
+        <tr><td class="qtext"><span class="qid">C1</span>Ik voel mij vrij om een AI-aanbeveling te betwisten, ook als anderen in mijn team die al hebben overgenomen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">C2</span>In mijn team is het normaal om hardop te twijfelen aan een AI-uitkomst — zonder dat dit als traag of lastig wordt gezien.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">C3</span>Mijn leidinggevende waardeert het als ik een AI-suggestie kritisch bevraag, ook als dit meer tijd kost.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+      </table>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-head">Domein D — Professioneel oordeel &amp; vakmanschap</div>
+      <table class="q">
+        <tr><td class="qtext"><span class="qid">D1</span>Ik kan complexe analyses in mijn vakgebied nog zelfstandig uitvoeren — zonder AI — op het niveau dat ik twee jaar geleden ook kon.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">D2</span>Ik weet wanneer mijn eigen oordeel betrouwbaarder is dan een AI-uitkomst — en durf daar ook op te handelen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">D3</span>Ik voer periodiek, bewust, taken uit zonder AI-ondersteuning, om mijn eigen referentiekader scherp te houden.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">D4</span>Als ik nu AI gebruik voor een taak, zou ik die taak de volgende keer ook zonder AI kunnen doen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+      </table>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-head">Domein E — Moral distress &amp; normatieve ruimte</div>
+      <table class="q">
+        <tr><td class="qtext"><span class="qid">E1</span>Er zijn situaties in mijn werk waarbij ik weet wat de juiste beslissing is, maar het AI-systeem of de organisatiedruk mij verhindert dat te doen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">E2</span>Als ik het gevoel heb dat een AI-aanbeveling onrechtvaardig uitpakt voor een cliënt, medewerker of burger, heb ik de middelen om dat te adresseren.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">E3</span>In mijn organisatie is er ruimte om normatieve vragen te stellen over AI — over rechtvaardigheid, waarden en wie het systeem dient.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+      </table>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-head">Domein F — Slow AI Gates (bewuste keuze)</div>
+      <table class="q">
+        <tr><td class="qtext"><span class="qid">F1</span>Voordat een nieuw AI-systeem in mijn team wordt ingezet, wordt expliciet besproken <em>waarvoor</em> we het inzetten — en waarvoor niet.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">F2</span>AI-output in mijn werkproces is uitlegbaar — ik kan (of weet wie kan) verklaren hoe een aanbeveling tot stand is gekomen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">F3</span>Er zijn vaste momenten waarop mijn team de inzet van AI evalueert — niet alleen technisch, maar ook op waarden en effecten voor mensen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+      </table>
+    </div>
+
+    <div class="qgroup">
+      <div class="qgroup-head">Domein G — Identiteit en herkenning (nieuw)</div>
+      <table class="q">
+        <tr><td class="qtext"><span class="qid">G1</span>Ik herken mezelf nog in het werk dat overblijft nadat AI een deel van mijn taken heeft overgenomen.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">G2</span>Ik heb inspraak gehad in hoe mijn rol verandert door AI, in plaats van dat dit alleen aan mij werd meegedeeld.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        <tr><td class="qtext"><span class="qid">G3</span>Mijn expertise wordt zichtbaar erkend, ook als AI het zichtbare eindresultaat produceert.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+      </table>
+    </div>
+
+    <h3>Scoringsgids — per domein (gemiddelde over vragen)</h3>
+    <div class="scoring">
+      <div class="score-cell s1">4,0 – 5,0<br>✓ Gezond — blijf monitoren</div>
+      <div class="score-cell s2">3,0 – 3,9<br>⚠ Aandacht — bespreek in team</div>
+      <div class="score-cell s3">2,0 – 2,9<br>⚡ Risico — actie vereist</div>
+      <div class="score-cell s4">&lt; 2,0<br>✗ Kritiek — stop en heroverweeg</div>
+    </div>
+
+    <p style="font-size:15px;">Adoptie-illusie index = (A1+A2) − (A3+A4) — hoe hoger het verschil, hoe groter de kloof tussen gebruik en kritisch oordeel.<br>
+    Moral distress alarm: E1 ≥ 3,5 gecombineerd met E2 ≤ 2,5 = verhoogd uitstroomrisico; direct bespreekbaar maken.</p>
+
+    <p>De vragenlijst geeft geen definitief oordeel — ze geeft <strong>gespreksstof</strong>. Wat telt, is niet de gemiddelde score maar het patroon: waar zit het verschil tussen domeinen? Wie geeft structureel lagere scores op moral distress of identiteit? Welk team heeft een hoge override-rate maar lage psychologische veiligheid?</p>
+  </section>
+
+  <section id="vier-vragen">
+    <h2>Vijf vragen die meer zeggen dan welke KPI ook</h2>
+    <ol style="font-size:18px; padding-left:22px;">
+      <li>Waar meten we gebruik — en noemen we dat succes?</li>
+      <li>Waar verdampt tijdwinst in méér werk in plaats van meer ruimte?</li>
+      <li>Waar leren mensen hun vak minder goed — omdat AI het voor ze doet?</li>
+      <li>Waar komt de menselijke maat onder druk te staan — zonder dat iemand dat hardop zegt?</li>
+      <li>Herkennen mensen zichzelf nog in het werk dat overblijft, of hebben we ze een baan aangeboden zonder ze een plek te geven?</li>
+    </ol>
+  </section>
+
+  <section id="vertragen">
+    <h2>Vertragen als professionele vaardigheid</h2>
+    <p>AI nodigt uit tot versnelling. Meer doen, sneller beslissen, efficiënter werken. Precies daarom wordt iets anders cruciaal: het vermogen om te <strong>vertragen</strong>.</p>
+    <p>Niet om minder te doen. Om beter te zien: wat er gebeurt, wat er verschuift, en wat we misschien verliezen.</p>
+    <p>Een dashboard is daarin een hulpmiddel, geen doel. Het gaat er niet om een perfecte set KPI's te hebben. Het gaat erom dat de organisatie de vragen blijft stellen die het systeem zelf niet stelt.</p>
+    <p>Want als je alleen meet wat makkelijk meetbaar is, organiseer je precies dat gedrag. En de rest — zorgvuldigheid, autonomie, rechtvaardigheid, identiteit — verdwijnt niet ineens. Het verdampt langzaam, onzichtbaar, terwijl de dashboards groen blijven.</p>
+    <blockquote>De vraag is uiteindelijk niet wat AI kan. De vraag is: wat voor organisatie willen wij zijn, en wie mogen we blijven?</blockquote>
+    <h3>Wil je hiermee aan de slag?</h3>
+    <p>Gebruik dit artikel als reflectiekader in je team of organisatie. Begin niet met technologie. Begin met de vraag: waar willen wij ruimte houden, en voor wie?</p>
+  </section>
+
+  <section id="literatuur">
+    <h2>Literatuur</h2>
+    <div class="lit">
+      <ol>
+        <li>Acemoglu, D. &amp; Restrepo, P. (2022). Tasks, automation, and the rise in US wage inequality. <em>Econometrica, 90</em>(5), 1973–2016.</li>
+        <li>Austin, W. et al. (2005). Moral distress in healthcare practice: The situation of nurses. <em>HEC Forum, 29</em>(1), 1–15.</li>
+        <li>Bucinca, Z. et al. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. <em>ACM CHI Conference.</em></li>
+        <li>CSET Georgetown (2024). AI Safety and Automation Bias.</li>
+        <li>Corley, M.C. (2002). Nurse moral distress: A proposed theory and research agenda. <em>Nursing Ethics, 9</em>(6), 636–650.</li>
+        <li>Foucault, M. (1977). <em>Discipline and Punish.</em> Pantheon Books.</li>
+        <li>Illingworth, S. (2023–heden). <em>Slow AI.</em> Nieuwsbrief en curriculum over kritische AI-geletterdheid, waaronder onderzoek naar trait displacement bij professionals in zorg en leger. theslowai.substack.com</li>
+        <li>Mayer, A-S., van den Broek, E. &amp; Karačić, T. (2026). When Employees Are Held Accountable for AI-Generated Decisions. <em>Harvard Business Review</em>, 22 juli 2026.</li>
+        <li>Obermeyer, Z. et al. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science, 366</em>(6464), 447–453.</li>
+        <li>Rosenthal-von der Pütten, A. &amp; Sach, M. (2024). Automation bias and AI-assisted decision-making. <em>Frontiers in Psychology.</em></li>
+        <li>Shen, J.H. &amp; Tamkin, A. (2026). How AI Impacts Skill Formation. Anthropic Fellows Program.</li>
+        <li>Susskind, D. (2026). Interview: 'Werk zal straks veel minder vanzelfsprekend zijn.' <em>Het Financieele Dagblad.</em></li>
+        <li>Taylor, C. (1991). <em>The Ethics of Authenticity.</em> Harvard University Press.</li>
+        <li>Weick, K.E. (1995). <em>Sensemaking in Organizations.</em> SAGE Publications.</li>
+        <li>Xu, J. et al. (2026). Cognitive Agency Surrender. <em>arXiv preprint.</em></li>
+        <li>Ye &amp; Ranganathan / UC Berkeley Haas – HBR (2026). AI Doesn't Reduce Work, It Intensifies It.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="foot">© Instituut voor Toegepaste Filosofie</footer>
+
+</div>
+</body>
+</html>
