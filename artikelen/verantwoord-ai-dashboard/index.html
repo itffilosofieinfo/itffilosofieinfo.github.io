@@ -25,6 +25,12 @@ permalink: /artikelen/verantwoord-ai-dashboard/
   .trait { background:#f1ece3; border-radius:6px; padding:.9rem 1rem; }
   .tname { font-weight:700; font-size:.85rem; margin-bottom:.4rem; }
   .trait p { margin:0; font-size:.85rem; }
+  .niveaus-fig { margin:1.5rem 0; }
+  .niveaus-fig svg { width:100%; height:auto; display:block; }
+  .kern { background:#f0ece4; border-left:4px solid #7a2e2e; padding:1rem 1.2rem; margin:1.5rem 0; border-radius:4px; }
+  .kern .kern-label { font-family:'Helvetica Neue',Arial,sans-serif; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:#7a2e2e; margin:0 0 .3rem; }
+  .kern p { margin:.3rem 0; }
+  .toelichting { font-size:.95rem; color:#444; border-top:1px solid #ddd3c4; padding-top:.6rem; margin-top:.6rem; }
   /* Dashboard */
   .dashboard { background:#faf7f2; border:1px solid #ddd3c4; border-radius:8px; padding:1.4rem; margin:2rem 0; font-family:'Helvetica Neue',Arial,sans-serif; }
   .dashboard h4 { margin:0 0 .2rem; font-size:1rem; }
@@ -86,11 +92,11 @@ permalink: /artikelen/verantwoord-ai-dashboard/
     <header class="essay-header">
       <h1>Niet sneller — maar wijzer</h1>
       <p class="subtitle">Over AI, de adoptie-illusie en wat we eigenlijk zouden moeten meten</p>
-      <p class="meta">Instituut voor Toegepaste Filosofie &nbsp;·&nbsp; <strong>Thema:</strong> AI, werk &amp; organisatie &nbsp;·&nbsp; <strong>Leestijd:</strong> ± 20–25 min</p>
+      <p class="meta">Instituut voor Toegepaste Filosofie &nbsp;·&nbsp; <strong>Thema:</strong> AI, werk &amp; organisatie &nbsp;·&nbsp; <strong>Leestijd:</strong> ± 22–27 min</p>
     </header>
 
     <div class="essay-lead">
-      <p>AI verandert drie dingen tegelijk: het werk, de professional en de organisatie. De meeste organisaties meten alleen het eerste. Dit artikel gaat over alle drie — en over wat er verloren gaat als je de andere twee negeert.</p>
+      <p>AI verandert het werk, de professional en de organisatie tegelijk. Meestal wordt alleen het werk gemeten: hoeveel sneller, hoeveel goedkoper, hoeveel minder fouten. Dit artikel kijkt naar alle drie, en naar wat er kan verdwijnen als de andere twee buiten beeld blijven. De kernboodschap: vertragen is een professionele vaardigheid.</p>
     </div>
 
     <div class="essay-actions">
@@ -108,7 +114,7 @@ permalink: /artikelen/verantwoord-ai-dashboard/
         <li><a href="#reageren">Hoe mensen werkelijk reageren op AI</a></li>
         <li><a href="#slowai">Slow AI, en wat AI met je karakter doet</a></li>
         <li><a href="#verandert">Wat AI werkelijk verandert</a></li>
-        <li><a href="#mechanismen">Nieuwe mechanismen</a></li>
+        <li><a href="#mechanismen">Hoe ziet dit er in de praktijk uit?</a></li>
         <li><a href="#dashboard">Het dashboard</a></li>
         <li><a href="#ontbrekend">Drie ontbrekende dimensies</a></li>
         <li><a href="#vragenlijst">De meetbare vragenlijst</a></li>
@@ -120,90 +126,136 @@ permalink: /artikelen/verantwoord-ai-dashboard/
     <section class="essay-body prose">
 
       <h2 id="adoptie-illusie">De adoptie-illusie</h2>
-      <p>Bijna elke organisatie die ik spreek, gebruikt inmiddels AI. Bijna geen enkele weet of ze het ook <em>goed</em> doet. Niet efficiënter. Niet sneller. Goed.</p>
-      <p>Wat me opvalt — in ziekenhuizen, bij beleidsorganisaties, op HR-afdelingen — is steeds hetzelfde patroon. Adoptie is hoog. Kritische evaluatie van de output blijft ver achter. Veel professionals gebruiken de tools. Een veel kleiner deel stelt wat eruit komt ook echt ter discussie.</p>
-      <p>Die kloof noem ik de <strong>adoptie-illusie</strong>. Hoe groter het gebruik zonder kritisch oordeel, hoe groter het risico. AI helpt dan niet meer — het vervangt ongemerkt het oordeel van mensen die het eigenlijk beter weten.</p>
-      <p>Maar wat me de afgelopen jaren steeds meer is gaan opvallen: de adoptie-illusie is geen meetprobleem. Het is een denkprobleem. Organisaties meten wat er makkelijk te meten valt — gebruik, tijdwinst, foutmarge — en noemen dat succes. Maar AI verandert niet één ding. Het verandert drie dingen tegelijk.</p>
-      <p>Het verandert <strong>het werk</strong>: welke taken verdwijnen, veranderen of worden versneld. Het verandert <strong>de professional</strong>: wat er gebeurt met oordeel, vakmanschap, autonomie en zelfbeeld. En het verandert <strong>de organisatie</strong>: welke normen, werkdruk, verantwoordelijkheden en machtsverhoudingen ontstaan daardoor.</p>
-      <p>De meeste organisaties meten de eerste. Verantwoorde AI vraagt dat je alle drie meet. Dit artikel laat zien hoe.</p>
+      <p>Vrijwel elke organisatie gebruikt inmiddels AI. Heel weinig organisaties weten of ze het ook <em>goed</em> doen. Dat is een andere vraag dan of het efficiënter of sneller gaat.</p>
+      <p>In ziekenhuizen, bij beleidsorganisaties en op HR-afdelingen is het patroon hetzelfde. Het gebruik is hoog. Het kritisch beoordelen van wat eruit komt blijft ver achter. De meeste professionals werken met de tools, een veel kleiner deel stelt de uitkomsten ook ter discussie.</p>
+      <p>Deze kloof heet in dit artikel de <strong>adoptie-illusie</strong>. Hoe meer AI wordt gebruikt zonder kritisch oordeel, hoe groter het risico. AI ondersteunt dan niet langer, maar neemt stilletjes het oordeel over van mensen die het beter weten.</p>
+      <p>De cijfers wijzen dezelfde kant op. In het onderzoek van EY (2025) onder 15.000 werknemers gebruikt 88 procent AI in het werk. Waarvoor? Vooral om te zoeken en documenten samen te vatten. Slechts 5 procent gebruikt AI op een manier die het werk echt verandert. En waar de basis rond talent en cultuur zwak is, blijft de productiviteitswinst met meer dan 40 procent achter.</p>
+      <p>Dat geldt ook voor HR. Highberg (2026) gebruikt een schaal van vijf niveaus. Op niveau 1 begint een organisatie net met AI. Op niveau 2 gebruiken medewerkers AI individueel, ieder voor de eigen taken. Op niveau 3 doen teams dat gezamenlijk. Op niveau 4 is AI ingebouwd in HR-processen die daarvoor opnieuw zijn ontworpen. Op niveau 5 is de hele HR-functie met AI doorweven.</p>
+      <p>Zestig HR-professionals uit Nederland en Duitsland beoordeelden hun eigen organisatie op die schaal. Gemiddeld kwam daar een 2,5 uit, terwijl de ambitie op 4,0 lag. Het grootste deel zat op niveau 2 (57 procent), gevolgd door niveau 3 (16 procent) en niveau 4 (2 procent). Niveau 5 werd nergens gehaald. Toch wil bijna drie op de vier organisaties naar niveau 4 of 5. Ongeveer een derde is bereid om daar ook de organisatie voor te veranderen. Het is een kleine groep die zichzelf beoordeelt, dus de uitkomst is vooral een signaal. Wel een herkenbaar signaal: veel ambitie en weinig bereidheid om echt anders te gaan werken.</p>
+      <p>De adoptie-illusie is daarmee geen meetprobleem maar een denkprobleem. Organisaties meten wat makkelijk te meten is, zoals gebruik en tijdwinst, en noemen dat succes. Daarbij blijft buiten beeld dat AI meer verandert dan het werk alleen.</p>
+      <p>Er veranderen drie dingen tegelijk. Het <strong>werk</strong>: welke taken verdwijnen, veranderen of sneller gaan. De <strong>professional</strong>: wat er gebeurt met oordeel, vakmanschap, autonomie en zelfbeeld. En de <strong>organisatie</strong>: welke normen, werkdruk, verantwoordelijkheden en machtsverhoudingen daardoor ontstaan.</p>
+      <p>De meeste organisaties meten alleen het werk. Verantwoord gebruik van AI vraagt om alle drie. Dit artikel werkt uit hoe dat kan.</p>
       <blockquote>Als je alleen meet wat makkelijk meetbaar is, organiseer je precies dat gedrag.</blockquote>
 
       <h2 id="identiteit">De identiteitsvraag die iedereen overslaat</h2>
-      <p>AI-adoptietrajecten worden bijna altijd ingericht als een skills-probleem. Leer mensen de tool, organiseer een training, wijs een paar early adopters aan, en de rest volgt vanzelf. Wat organisaties daarbij overslaan, is een vraag die fundamenteler is dan welke competentie ook: <em>wie ben jij nog in dit nieuwe werk?</em></p>
-      <p>Een rol kunnen uitvoeren is namelijk iets anders dan je erin herkennen. Iemand die zijn hele vakmanschap heeft opgebouwd rond zelf beoordelen, zelf doorgronden, zelf verantwoorden, wordt niet enthousiast van een functie waarin hij vooral controleert wat een algoritme al heeft beslist. Niet omdat hij het niet zou kunnen leren. Maar omdat het niet meer is wie hij dacht te zijn.</p>
-      <p>Econoom Daniel Susskind beschrijft iets vergelijkbaars op macroniveau: in Zuid-Korea is zestig procent van de werklozen hoogopgeleid — drie keer zoveel als in het Verenigd Koninkrijk. Er zijn banen genoeg. Maar niet voor wat deze mensen, na een moordend onderwijstraject, willen zijn. Het is geen vaardigheidsprobleem. Het is een identiteitsprobleem.</p>
-      <p>Datzelfde patroon speelt nu binnen organisaties. Je kunt gebruikscijfers laten stijgen zonder ooit te vragen of iemand zich nog herkent in het werk dat overblijft.</p>
-      <div class="callout"><strong>De vraag is dus niet alleen</strong> welke vaardigheden mensen nodig hebben om met AI te werken. De vraag is: welke identiteit bieden we mensen aan in een organisatie die zich rond AI herstructureert? En wie mag daar eigenlijk over meepraten?</div>
+      <p>AI-trajecten worden bijna altijd opgezet als een vaardigheidsvraagstuk. Mensen leren met de tool werken, er komt een training, een paar early adopters gaan voorop en de rest volgt. Wat daarbij meestal wordt overgeslagen, is de vraag <em>wie je nog bent in dit nieuwe werk</em>.</p>
+      <p>Een rol kunnen uitvoeren is iets anders dan je erin herkennen. Wie zijn vakmanschap heeft opgebouwd rond zelf beoordelen en verantwoorden, wordt niet enthousiast van een functie waarin vooral gecontroleerd wordt wat een algoritme al heeft besloten. Dat komt niet doordat het niet te leren zou zijn. Het past gewoon niet meer bij wie die persoon dacht te zijn.</p>
+      <p>Econoom Daniel Susskind beschrijft iets vergelijkbaars op macroniveau. In Zuid-Korea is zestig procent van de werklozen hoogopgeleid, drie keer zoveel als in het Verenigd Koninkrijk. Er zijn banen genoeg, maar niet voor wat deze mensen na een zwaar onderwijstraject willen zijn. Dat is geen vaardigheidsprobleem. Het is een identiteitsprobleem.</p>
+      <p>Hetzelfde patroon speelt nu binnen organisaties. Gebruikscijfers kunnen stijgen zonder dat iemand ooit vraagt of medewerkers zich nog herkennen in het werk dat overblijft.</p>
+      <p>Ook op het niveau van taken is dat te zien. Mercor (Robinson, 2026) vroeg ruim 200 professionals wat ze aan AI willen overlaten en wat ze zelf willen houden. Medische dossiers bijhouden? Graag. Software testen? Prima. Maar een junior begeleiden of een cliënt adviseren blijft van henzelf. De steekproef is klein en het zijn eigen inschattingen, maar het beeld is veelzeggend: mensen trekken de grens niet bij wat AI kan. Ze trekken hem bij wat voor hen hun eigen werk is.</p>
+      <div class="callout"><strong>De vraag is dus niet alleen</strong> welke vaardigheden mensen nodig hebben om met AI te werken. Minstens zo belangrijk: welke identiteit krijgen mensen aangeboden in een organisatie die zich rond AI herinricht, en wie mag daarover meepraten?</div>
 
       <h2 id="reflexen">Twee reflexen — en een keuze</h2>
-      <p>Achter elk AI-initiatief schuilt een impliciete keuze. Je kunt AI inzetten om de dingen sneller te doen. Of om de goede dingen te doen. Beide zijn nodig. Maar zonder bewust tegenwicht wint bijna altijd het eerste.</p>
-      <p>Dat is geen kwestie van slechte bedoelingen. Technologie versnelt wat er al is. Als snelheid de norm wordt, verschuift zorgvuldigheid naar de achtergrond. Als systemen leidend worden, verschuift verantwoordelijkheid. Als output centraal staat, raakt betekenis uit beeld.</p>
-      <p>Precies daarom is een instrument dat dit bewaakt geen technisch controlemiddel. Het is een manier om de <strong>morele ruimte van professionals te beschermen</strong> — de ruimte om te twijfelen, af te wijken, en verantwoording te nemen.</p>
+      <p>Achter elk AI-initiatief zit een keuze die zelden wordt uitgesproken: AI inzetten om dingen sneller te doen, of om de goede dingen te doen. Beide zijn nodig. Zonder bewust tegenwicht wint meestal het eerste.</p>
+      <p>Slechte bedoelingen spelen daarbij geen rol. Technologie versnelt wat er al is. Waar snelheid de norm wordt, raakt zorgvuldigheid op de achtergrond, en waar systemen leidend worden, schuift verantwoordelijkheid mee.</p>
+      <p>Een instrument dat dit bewaakt, is daarom geen technisch controlemiddel. Het beschermt de <strong>morele ruimte van professionals</strong>: de ruimte om te twijfelen en af te wijken, en om verantwoording te nemen.</p>
 
       <h2 id="niveaus">Vier niveaus: van symptoom naar betekenis</h2>
-      <p>Om AI verantwoord te beoordelen, moeten we anders meten. Ik gebruik daarvoor een model met vier niveaus — van direct zichtbare output tot de diepere vraag of we eigenlijk nog het goede doen. De meeste organisaties blijven hangen op het eerste niveau. De interessante vragen zitten daarboven.</p>
+      <p>Verantwoord beoordelen van AI vraagt om anders meten. Een model met vier niveaus helpt daarbij, van direct zichtbare output tot de vraag of nog het goede wordt gedaan. De meeste organisaties blijven steken op het eerste niveau, terwijl de belangrijkste vragen hoger liggen.</p>
+      <div class="niveaus-fig">
+        <svg viewBox="0 0 720 300" role="img" aria-labelledby="nvt nvd" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+          <title id="nvt">Vier niveaus van meten</title>
+          <desc id="nvd">Een trap met vier treden: operationeel, tactisch, strategisch en normatief. De meeste organisaties meten alleen de onderste trede.</desc>
+          <rect x="20" y="220" width="165" height="60" rx="4" fill="#e7f0ea" stroke="#3f6d4e"/>
+          <text x="102" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#2d4f39">1. Operationeel</text>
+          <text x="102" y="266" text-anchor="middle" font-size="12" fill="#2d4f39">Wat gebeurt er?</text>
+          <rect x="195" y="165" width="165" height="115" rx="4" fill="#f6ecd8" stroke="#9c6b1f"/>
+          <text x="277" y="191" text-anchor="middle" font-size="15" font-weight="700" fill="#6e4a14">2. Tactisch</text>
+          <text x="277" y="211" text-anchor="middle" font-size="12" fill="#6e4a14">Blijft het oordeel</text>
+          <text x="277" y="226" text-anchor="middle" font-size="12" fill="#6e4a14">overeind?</text>
+          <rect x="370" y="110" width="165" height="170" rx="4" fill="#f0ece4" stroke="#8a7f6e"/>
+          <text x="452" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#4a4338">3. Strategisch</text>
+          <text x="452" y="156" text-anchor="middle" font-size="12" fill="#4a4338">Wat bouwen we</text>
+          <text x="452" y="171" text-anchor="middle" font-size="12" fill="#4a4338">op, of af?</text>
+          <rect x="545" y="55" width="155" height="225" rx="4" fill="#f3e3e3" stroke="#7a2e2e"/>
+          <text x="622" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#5a1f1f">4. Normatief</text>
+          <text x="622" y="101" text-anchor="middle" font-size="12" fill="#5a1f1f">Doen we nog</text>
+          <text x="622" y="116" text-anchor="middle" font-size="12" fill="#5a1f1f">het goede?</text>
+          <text x="102" y="206" text-anchor="middle" font-size="12" fill="#555">Hier meten de meeste</text>
+          <text x="360" y="25" text-anchor="middle" font-size="12" fill="#555">Hoe hoger de trede, hoe minder er gemeten wordt</text>
+          <line x1="150" y1="40" x2="590" y2="40" stroke="#999" stroke-width="1.5" marker-end="url(#pijl)"/>
+          <defs><marker id="pijl" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#999"/></marker></defs>
+        </svg>
+      </div>
 
       <h3>1. Operationeel — wat gebeurt er?</h3>
-      <p>Werkt het systeem? Hoe vaak zitten er fouten in? Hoeveel tijd besparen we? Dit is wat organisaties al meten — en terecht. Maar een lage foutmarge garandeert niets als tegelijk het kritisch oordeel verdwijnt. Let ook op wat ik <em>workslop</em> noem: AI-output van onvoldoende kwaliteit die handmatige correctie vereist, waardoor de beloofde tijdwinst alsnog wegvloeit.</p>
+      <p>Werkt het systeem? Hoe vaak zitten er fouten in? Hoeveel tijd levert het op? Dit meten organisaties al, en terecht. Maar een lage foutmarge zegt weinig als intussen het kritisch oordeel verdwijnt. Let ook op <em>workslop</em>: AI-output van onvoldoende kwaliteit die handmatig gecorrigeerd moet worden, waardoor de beloofde tijdwinst alsnog wegvloeit. Veel organisaties blijven op dit niveau steken. Bij 77 procent van de organisaties in de HR-benchmark van Highberg (2026) reikt het meten van de impact niet verder dan wat medewerkers zelf als voordeel melden.</p>
 
       <h3>2. Tactisch — blijft het professioneel oordeel overeind?</h3>
-      <p>Wijken mensen nog af van AI-advies? Durven ze te corrigeren? Waar gaat tijdwinst eigenlijk naartoe? Dit is waar de eerste sluipende risico's ontstaan. Bij twijfelgevallen gaan professionals juist minder op hun eigen oordeel af — precies waar dat het meest nodig is. En de tijdwinst die AI oplevert, wordt zelden omgezet in ruimte. Ze verdampt in meer taken.</p>
+      <p>Wijken mensen nog af van AI-advies? Durven ze te corrigeren? Waar blijft de tijdwinst? Hier ontstaan de eerste risico's die niet meteen opvallen. Bij twijfelgevallen vertrouwen professionals juist minder op hun eigen oordeel, terwijl dat dan het hardst nodig is. En de tijd die AI oplevert, wordt zelden omgezet in ruimte. Ze verdampt in extra taken.</p>
+      <p>En wat willen mensen zelf met die tijd? In dezelfde studie wil 38 procent die besteden aan werk dat ze leuk vinden. Slechts 22 procent wil er meer van hetzelfde werk mee doen en 15 procent wil minder uren maken (Robinson, 2026). Meer volume is voor de meesten dus niet waar tijdwinst voor bedoeld is.</p>
 
       <h3>3. Strategisch — wat bouwen we op, of af?</h3>
-      <p>Ontwikkelen professionals zich nog? Blijft er ruimte om het vak te leren? AI neemt routinetaken over — maar dat zijn juist de taken waarmee mensen hun vak leren. Wat vandaag efficiënt lijkt, is morgen misschien een sluipend tekort aan expertise dat zich pas openbaart als het systeem faalt.</p>
+      <p>Ontwikkelen professionals zich nog? Is er ruimte om het vak te leren? AI neemt routinetaken over, en juist met routinetaken leren mensen hun vak. Wat vandaag efficiënt lijkt, kan morgen een tekort aan expertise blijken, dat pas zichtbaar wordt als het systeem uitvalt.</p>
 
       <h3>4. Normatief — doen we nog het goede?</h3>
-      <p>Dit niveau wordt het minst gemeten en is tegelijk het belangrijkste. Draagt AI bij aan rechtvaardigheid? Blijft professioneel oordeel leidend? Ik zie in de praktijk dat professionals soms precies weten wat de juiste beslissing is, maar geen ruimte voelen om die te nemen — omdat het systeem of de organisatiedruk dat verhindert. Dat is de sterkste verborgen voorspeller van uitstroom die ik ken.</p>
+      <p>Dit niveau wordt het minst gemeten en is het belangrijkst. Draagt AI bij aan rechtvaardigheid? Blijft het professioneel oordeel leidend? Professionals weten soms precies wat de juiste beslissing is, maar voelen geen ruimte om die te nemen, omdat het systeem of de druk vanuit de organisatie dat in de weg staat. Dit staat bekend als <em>moral distress</em>, en geldt als een belangrijke voorspeller van uitstroom.</p>
 
       <h2 id="reageren">Hoe mensen werkelijk reageren op AI</h2>
-      <p>Wat ik in de praktijk zie, is dat mensen niet uniform reageren op AI. De manier waaróp ze reageren, bepaalt of AI-adoptie iets versterkt of juist ondermijnt — en dat verschil zit niet in de mensen zelf, maar in de structuur die hen omgeeft.</p>
-      <p>Onderzoek onder medewerkers in banken, recruitment en biotechnologie bevestigt dit patroon en maakt het concreet zichtbaar in drie typen reacties:</p>
+      <p>Mensen reageren niet allemaal hetzelfde op AI. De manier waarop ze reageren bepaalt of adoptie iets versterkt of juist ondermijnt, en dat verschil zit niet in de mensen zelf, maar in de structuur om hen heen.</p>
+      <p>Drie situaties uit onderzoek bij een bank, een consumentenbedrijf en een biotechbedrijf laten zien hoe dezelfde technologie tot heel verschillende reacties leidt. In alle drie bepaalde de inrichting van het werk wat er gebeurde: of er ruimte was om te leren, te twijfelen en te corrigeren.</p>
 
       <div class="cases">
         <div class="case mask">
           <h4>Maskeren — een Duitse bank</h4>
-          <p>Kredietverstrekkers kregen een AI-systeem dat leningen volledig automatisch afwees of goedkeurde, met summiere technische uitleg die vaak niet aansloot bij hun vakkennis. In plaats van hun verwarring toe te geven, maskeerden ze het systeem: ze gaven klanten vertrouwde, plausibele verklaringen die niets met de echte AI-logica te maken hadden. Klanten voelden de onzekerheid aan, verloren vertrouwen, en sommigen stapten over naar een concurrent.</p>
+          <p><strong>Structuur:</strong> kredietverstrekkers kregen een systeem dat leningen automatisch afwees of goedkeurde, met een korte technische uitleg die niet aansloot bij hun vakkennis. Er was geen plek om vragen te stellen.</p>
+          <p><strong>Reactie:</strong> uit schaamte om iets niet te begrijpen gaven ze klanten plausibele verklaringen die niets met de werkelijke logica van het systeem te maken hadden.</p>
+          <p><strong>Effect:</strong> klanten voelden de onzekerheid aan, verloren vertrouwen en sommigen stapten over. Het kritisch oordeel verdween niet, het werd verborgen.</p>
         </div>
         <div class="case embrace">
           <h4>Omarmen — een internationaal consumentenbedrijf</h4>
-          <p>Recruiters omarmden een nieuw AI-selectie-instrument om hun positie tegenover kritische hiring managers te versterken. Naarmate het systeem zelfstandiger ging ogen, werd hun eigen bijdrage onzichtbaar. Hun expertise bleef essentieel, maar kreeg geen erkenning meer.</p>
+          <p><strong>Structuur:</strong> recruiters stonden onder druk van kritische hiring managers en kregen een nieuw selectie-instrument aangereikt.</p>
+          <p><strong>Reactie:</strong> ze omarmden het instrument om hun eigen positie te versterken en lieten het systeem het werk doen.</p>
+          <p><strong>Effect:</strong> naarmate het systeem zelfstandiger oogde, werd hun bijdrage onzichtbaar. Hun expertise bleef nodig, maar kreeg geen erkenning meer. Gebruik steeg, zeggenschap daalde.</p>
         </div>
         <div class="case complement">
           <h4>Aanvullen — een biotechbedrijf</h4>
-          <p>Zaadexperts kregen toegang tot de onderliggende data van een AI-sorteersysteem, wekelijks contact met de ontwikkelaars, en een eigen lab om patronen te bestuderen. Zij bouwden nieuwe, zichtbare expertise op: niet het maken van de beslissing, maar het betekenisvol maken ervan.</p>
+          <p><strong>Structuur:</strong> zaadexperts kregen toegang tot de data achter een AI-sorteersysteem, wekelijks contact met de ontwikkelaars en een eigen lab om patronen te bestuderen.</p>
+          <p><strong>Reactie:</strong> ze controleerden en corrigeerden het systeem en bouwden er eigen kennis bij op.</p>
+          <p><strong>Effect:</strong> hun expertise werd zichtbaarder in plaats van minder zichtbaar. Ze maakten niet de beslissing, maar gaven die betekenis.</p>
         </div>
       </div>
 
-      <p>Het verschil zat niet in de mensen. Het zat in de structuur: kregen medewerkers toegang, tijd en een leerloop, of niet? Dat is precies waarom je niet alleen moet meten óf AI wordt gebruikt — maar of er een plek is waar mensen kunnen leren, twijfelen en corrigeren.</p>
+      <p>Wat de drie situaties scheidt, is niet het karakter van de medewerkers maar wat de organisatie hun gaf. Alleen bij de zaadexperts was er toegang, tijd en een leerloop. Daarom is meten of AI wordt gebruikt niet genoeg. Er moet ook een plek zijn waar mensen kunnen leren, twijfelen en corrigeren.</p>
 
       <h2 id="slowai">Slow AI, en wat AI met je karakter doet</h2>
-      <p>Wat ik steeds meer zie — en wat me het meest zorgen baart — is dat AI niet alleen taken verandert. Het verandert de eigenschappen waarmee mensen beslissen: empathie, verantwoordelijkheidsgevoel, kritisch denken, vertrouwen in het eigen oordeel.</p>
-      <p>Onderzoek bij professionals in de zorg en het leger, mensen voor wie een verkeerde beslissing een ramp is in plaats van een ongemak, laat zien hoe dit werkt. Vijf mechanismen spelen daarin een rol:</p>
+      <p>AI verandert niet alleen taken. Ook de eigenschappen waarmee mensen beslissen kunnen verschuiven: empathie, verantwoordelijkheidsgevoel, kritisch denken en vertrouwen in het eigen oordeel.</p>
+      <p>Onderzoek onder professionals in de zorg en het leger, waar een verkeerde beslissing een ramp is en geen ongemak, laat zien hoe dit werkt. Vijf mechanismen spelen daarbij een rol:</p>
 
       <div class="traits">
-        <div class="trait"><div class="tname">Afstand</div><p>Het instrument legt een laag tussen jou en waar je over beslist — een patiënt wordt een risicopercentage.</p></div>
-        <div class="trait"><div class="tname">Abstractie</div><p>De situatie komt al opgeruimd binnen, in cijfers en categorieën. Je redeneert over een dashboard, niet over de werkelijkheid.</p></div>
+        <div class="trait"><div class="tname">Afstand</div><p>Wie met AI werkt, beslist niet meer rechtstreeks over een mens of situatie, maar over wat het systeem daarover zegt. Een patiënt wordt een risicoscore, een sollicitant een ranking. De afstand tot de gevolgen wordt groter zonder dat het voelt alsof er iets verandert.</p></div>
+        <div class="trait"><div class="tname">Abstractie</div><p>AI vat een situatie samen in scores, labels en categorieën. Wat niet in het model past, zoals context, uitzonderingen en twijfel, valt weg. Je redeneert dan over de samenvatting, niet meer over de situatie zelf.</p></div>
         <div class="trait"><div class="tname">Vermeende minderwaardigheid</div><p>Hoe vaker het systeem gelijk heeft, hoe kleiner je eigen vertrouwen wordt — tot je stopt met tegenspreken.</p></div>
         <div class="trait"><div class="tname">De extra partij</div><p>Er is nu een systeem in de kamer om te raadplegen, mee eens te zijn, of de schuld te geven. Het gewicht van een keuze verspreidt zich.</p></div>
         <div class="trait"><div class="tname">Scapegoating</div><p>Zolang er een systeem in de lus zit, is er altijd iets anders om verantwoordelijk voor te houden. Verantwoordelijkheid verdwijnt niet — ze voelt alleen niet meer van jou.</p></div>
       </div>
 
-      <p>Geen van deze vijf voelt dramatisch op het moment zelf. Er is geen instant waarop je jezelf voelt veranderen. Alleen een langzame verschuiving, één gemakkelijke beslissing per keer. Dat is precies wat de adoptie-illusie zo lastig te herkennen maakt: het dashboard kan groen blijven terwijl dit onderhuids gebeurt.</p>
-      <p>De Schotse onderzoeker Sam Illingworth noemt de houding die hier tegenover staat <strong>Slow AI</strong>: weten wanneer je AI gebruikt, en wanneer je het gewoon met rust laat. Dat klinkt eenvoudig. Maar het vraagt iets wat in versnellende organisaties steeds zeldzamer wordt — bewuste keuze.</p>
-      <p>Recent onderzoek onder ontwikkelaars die een nieuwe programmeertaal leerden, deels met AI en deels zonder, maakt scherp zichtbaar wat er op het spel staat. De groep met AI scoorde gemiddeld zeventien procent lager op begrip. Maar er waren drie manieren van werken waarbij dit verschil verdween: AI alleen voor conceptuele vragen gebruiken en zelf blijven coderen; AI als tutor behandelen in plaats van als opdrachtnemer; en AI-output pas overnemen op het moment dat je zelf begrijpt waarom het klopt. Wat deze drie gemeen hebben: de cognitieve inspanning bleef bij de mens. Wie alles direct overliet aan AI, was het snelst — en leerde het minst.</p>
-      <blockquote>Zou ik dit, de volgende keer, ook zonder AI kunnen?</blockquote>
-      <p>Die vraag kun je jezelf stellen. Je kunt hem ook als organisatie stellen. Is het antwoord nee, dan heb je AI gebruikt om leren te vermijden.</p>
+      <p>Geen van de vijf voelt op het moment zelf dramatisch. Er is geen moment waarop iemand merkt te veranderen, alleen een langzame verschuiving, één gemakkelijke beslissing per keer. Daardoor is de adoptie-illusie zo lastig te herkennen: het dashboard blijft groen terwijl dit gebeurt.</p>
+      <p>De Schotse hoogleraar Sam Illingworth noemt de houding die hier tegenover staat <strong>Slow AI</strong>: weten wanneer je AI gebruikt en wanneer je het met rust laat. Zijn eigen formulering is krachtiger: <em>&ldquo;Knowing when to use AI and when to leave it the hell alone.&rdquo;</em> Dat klinkt eenvoudig, maar vraagt om bewuste keuzes, en daar is in organisaties die steeds sneller gaan weinig ruimte voor.</p>
+      <p>Recent onderzoek onder ontwikkelaars die een nieuwe programmeertaal leerden, deels met en deels zonder AI (Shen &amp; Tamkin, 2026), laat zien wat er op het spel staat. De groep met AI scoorde gemiddeld zeventien procent lager op begrip. Bij drie manieren van werken verdween dat verschil: AI alleen gebruiken voor conceptuele vragen en zelf blijven coderen, AI behandelen als tutor in plaats van als opdrachtnemer, en AI-output pas overnemen als je zelf begrijpt waarom het klopt. Die drie hebben gemeen dat de denkinspanning bij de mens bleef. Wie alles aan AI overliet, was het snelst en leerde het minst.</p>
+      <div class="kern">
+        <p class="kern-label">Kernbegrip: het exoskelet-effect</p>
+        <p>AI maakt je tijdelijk beter dan je bent, maar laat geen blijvend vermogen achter. Prestaties met AI zeggen daarom niets over wat iemand zonder AI kan. Het dashboard meet dit met de <em>unaided baseline</em>: wat lukt er nog zonder AI?</p>
+      </div>
+      <p>Een experiment van de Boston Consulting Group laat hetzelfde zien. Consultants zonder achtergrond in datawetenschap deden taken op het gebied van programmeren, statistiek en voorspellen, met en zonder ChatGPT (Wiles e.a., 2024). Met AI scoorden ze veel beter, bij het programmeren tot 49 procentpunten. De onderzoekers spreken van een <strong>exoskelet-effect</strong>: AI maakt je tijdelijk sterker dan je bent. Maar toen de AI wegviel, bleek er geen aantoonbare kennis blijven hangen. Op de kennisvragen deden de consultants het niet beter dan de groep die nooit met AI had gewerkt. Een kanttekening: wie met AI had gewerkt, dacht ook vaker dat ChatGPT dingen kon oplossen die het niet kon. Die bevinding is nog verkennend. Wat overeind blijft: iets kunnen laten zien met AI is niet hetzelfde als iets kunnen.</p>
+      <blockquote>Zou dit de volgende keer ook zonder AI lukken?</blockquote>
+      <p>De vraag is persoonlijk te stellen en ook als organisatie. Is het antwoord nee, dan is AI gebruikt om leren te vermijden.</p>
 
       <h2 id="verandert">Wat AI werkelijk verandert</h2>
-      <p>De kern van wat ik probeer te benoemen is dit: AI verandert niet alleen wat we doen. Het verandert wat we als <em>goed werk</em> gaan zien.</p>
-      <p>Als systemen altijd kloppen, verleren we hoe we zelf betekenis geven aan complexe situaties. Als snelheid de maatstaf wordt, verdwijnt zorgvuldigheid geleidelijk uit het beeld — niet als beslissing, maar als vanzelfsprekendheid. En wat het systeem als normaal markeert, wordt gaandeweg de norm. Dat is geen dystopisch scenario. Het is een beschrijving van iets dat ik in de praktijk zie gebeuren.</p>
-      <p>Precies daarom is dit geen technisch vraagstuk. Het is een vraagstuk van organisatieontwikkeling, van professionaliteit en van persoonsvorming. En precies daarom is een dashboard dat alleen gebruik meet, onvoldoende.</p>
+      <p>AI verandert niet alleen wat mensen doen. Het verandert ook wat als <em>goed werk</em> geldt.</p>
+      <p>Als systemen vrijwel altijd kloppen, verleren mensen hoe ze zelf betekenis geven aan complexe situaties. Als snelheid de maatstaf wordt, verdwijnt zorgvuldigheid geleidelijk, niet door een besluit maar doordat het niet meer vanzelf spreekt. En wat het systeem als normaal aanmerkt, wordt na verloop van tijd de norm. Dit is geen toekomstscenario. Het gebeurt nu al.</p>
+      <p>Dit is dus geen technisch vraagstuk, maar een vraagstuk van organisatieontwikkeling, professionaliteit en persoonsvorming. Een dashboard dat alleen gebruik meet, is daarvoor te beperkt.</p>
 
-      <h2 id="mechanismen">Wat dit er in de praktijk uitziet</h2>
-      <p>In HR-afdelingen, beleidsorganisaties en uitvoeringsinstanties zie ik telkens dezelfde patronen, onder andere namen.</p>
-      <p>Een HR-professional die tegen een AI-selectiescore in wil gaan, maar daarvoor geen ruimte voelt. Een beleidsmedewerker die twijfelt aan een modeluitkomst, maar geen taal heeft om dat te benoemen. Een advies dat zonder tegenspraak wordt overgenomen — niet omdat iedereen het ermee eens is, maar omdat het model het ook zegt. Een verzuimanalyse die als feit wordt behandeld, terwijl het een voorspelling is.</p>
-      <p>En misschien het meest herkenbaar: AI maakt snellere verslaglegging mogelijk, maar de ruimte die vrijkomt wordt gevuld met meer beleid, meer rapportages, meer verantwoording. Efficiëntie leidt niet tot ademruimte. Ze leidt tot intensivering.</p>
-      <p>De vraag is niet of dit in jouw organisatie speelt. De vraag is: <em>zie je het al?</em></p>
+      <h2 id="mechanismen">Hoe ziet dit er in de praktijk uit?</h2>
+      <p>In HR-afdelingen, beleidsorganisaties en uitvoeringsinstanties keren dezelfde patronen terug, onder verschillende namen.</p>
+      <p>Een HR-professional wil tegen een AI-selectiescore ingaan, maar voelt daarvoor geen ruimte. Een beleidsmedewerker twijfelt aan een modeluitkomst en mist de woorden om dat te zeggen. Een advies wordt zonder tegenspraak overgenomen, niet omdat iedereen het ermee eens is, maar omdat het model hetzelfde zegt. En een verzuimanalyse wordt behandeld als feit, terwijl het een voorspelling is.</p>
+      <p>Het meest herkenbaar is misschien dit: AI maakt snellere verslaglegging mogelijk, maar de vrijgekomen tijd wordt gevuld met meer beleid, meer rapportages en meer verantwoording.</p>
+      <div class="kern">
+        <p class="kern-label">Kernboodschap</p>
+        <p><strong>Efficiëntie levert geen ademruimte op, maar intensivering.</strong></p>
+        <p>Dit sluit aan bij onderzoek van Ranganathan en Ye (2026): wie met AI werkt, gaat niet minder werken maar meer.</p>
+      </div>
+      <p>De vraag is niet of dit ook in jouw organisatie speelt, maar of het al wordt gezien.</p>
 
       <h2 id="dashboard">Het Verantwoord AI-Adoptie Dashboard</h2>
       <p>Het dashboard hieronder toont niet hoeveel AI wordt gebruikt, maar <em>hoe</em>. De getallen zijn illustratief, de structuur is direct toepasbaar.</p>
@@ -263,19 +315,19 @@ permalink: /artikelen/verantwoord-ai-dashboard/
       </div>
 
       <h2 id="ontbrekend">Drie ontbrekende dimensies</h2>
-      <p>Het dashboard meet gedrag. Maar wie het eerlijk wil invullen, moet drie dimensies toevoegen die AI-tools zelf niet registreren, en die het verschil maken tussen een groene score en een gezonde organisatie.</p>
+      <p>Het dashboard meet gedrag. Wie een eerlijk beeld wil, moet drie dimensies toevoegen die AI-tools zelf niet registreren en die het verschil maken tussen een groene score en een gezonde organisatie.</p>
 
       <h3>1. De adoptie-illusie als zelfstandige indicator</h3>
       <p>De kloof tussen directe acceptatie en scaffolding verdient een eigen plek. Een organisatie met 80% gebruik en 15% scaffolding heeft een groter probleem dan een organisatie met 50% gebruik en 45% scaffolding.</p>
 
       <h3>2. Psychologische veiligheid om af te wijken</h3>
-      <p>Een override-rate van 34% zegt niets als mensen zich niet veilig voelen om af te wijken. Dat is een cultuurvraag, geen systeemvraag, en precies daarom ontbreekt hij in elk dashboard.</p>
+      <p>Een override-rate van 34% zegt niets als mensen zich niet veilig voelen om af te wijken. Dat is een cultuurvraag en geen systeemvraag, en juist daarom ontbreekt hij in vrijwel elk dashboard.</p>
 
       <h3>3. Moral distress als vroeg signaal</h3>
-      <p>Weten wat goed is maar het niet kunnen doen door systeembeperkingen is de sterkste verborgen voorspeller van uitstroom. Geen enkel AI-platform registreert dit. Alleen een directe vraag aan professionals legt bloot waar de morele ruimte onder druk staat.</p>
+      <p>Weten wat goed is en het niet kunnen doen door beperkingen van het systeem, geldt als een belangrijke voorspeller van uitstroom. Geen AI-platform registreert dit. Alleen een directe vraag aan professionals laat zien waar de morele ruimte onder druk staat.</p>
 
       <h2 id="vragenlijst">De meetbare vragenlijst: Verantwoord AI-gebruik</h2>
-      <p>Deze vragenlijst vertaalt de domeinen van het dashboard — inclusief de drie ontbrekende dimensies en de identiteitsvraag — naar concrete vragen. Bedoeld voor kwartaalse, anonieme afname van tien tot vijftien minuten, met een score per domein.</p>
+      <p>Deze vragenlijst vertaalt de domeinen van het dashboard, inclusief de drie ontbrekende dimensies en de identiteitsvraag, naar concrete vragen. Bedoeld voor een anonieme afname per kwartaal, van tien tot vijftien minuten, met een score per domein.</p>
       <p style="font-size:.9rem; color:var(--muted);">Beantwoord elke vraag op een schaal van 1 (nooit / helemaal niet) tot 5 (altijd / volledig). Geen goede of foute antwoorden. De uitkomst is bedoeld als teamgesprek, niet als beoordeling van individuen.</p>
 
       <div class="qgroup">
@@ -352,11 +404,12 @@ permalink: /artikelen/verantwoord-ai-dashboard/
       </div>
       <p style="font-size:.85rem;">Adoptie-illusie index = (A1+A2) − (A3+A4) — hoe hoger het verschil, hoe groter de kloof tussen gebruik en kritisch oordeel.<br>
       Moral distress alarm: E1 ≥ 3,5 gecombineerd met E2 ≤ 2,5 = verhoogd uitstroomrisico; direct bespreekbaar maken.</p>
-      <p>De vragenlijst geeft geen definitief oordeel — ze geeft <strong>gespreksstof</strong>. Wat telt, is niet de gemiddelde score maar het patroon: waar zit het verschil tussen domeinen? Wie geeft structureel lagere scores op moral distress of identiteit? Welk team heeft een hoge override-rate maar lage psychologische veiligheid?</p>
+      <p>De vragenlijst geeft geen oordeel maar <strong>gespreksstof</strong>. Niet de gemiddelde score telt, maar het patroon. Waar zit het verschil tussen domeinen? Wie scoort structureel lager op moral distress of identiteit? Welk team heeft een hoge override-rate maar weinig psychologische veiligheid?</p>
 
       <h2>Vijf vragen die meer zeggen dan welke KPI ook</h2>
       <ol>
-        <li>Waar meten we gebruik — en noemen we dat succes?</li>
+        <li>Waar meten we gebruik — en noemen we dat succes?
+          <div class="toelichting">Deze vraag toetst de adoptie-illusie: gebruik zegt niets over kwaliteit, leren of oordeel. Het EY-onderzoek (2025) laat zien dat 88 procent AI gebruikt, terwijl maar 5 procent het werk er echt door verandert. Bij Highberg (2026) meet 77 procent van de organisaties niet verder dan wat medewerkers zelf als voordeel ervaren. Als het antwoord op deze vraag &ldquo;alleen gebruik&rdquo; is, ontbreken de drie andere dimensies.</div></li>
         <li>Waar verdampt tijdwinst in méér werk in plaats van meer ruimte?</li>
         <li>Waar leren mensen hun vak minder goed — omdat AI het voor ze doet?</li>
         <li>Waar komt de menselijke maat onder druk te staan — zonder dat iemand dat hardop zegt?</li>
@@ -364,13 +417,17 @@ permalink: /artikelen/verantwoord-ai-dashboard/
       </ol>
 
       <h2 id="vertragen">Vertragen als professionele vaardigheid</h2>
-      <p>AI nodigt uit tot versnelling. Meer doen, sneller beslissen, efficiënter werken. Precies daarom wordt iets anders cruciaal: het vermogen om te <strong>vertragen</strong>.</p>
-      <p>Niet om minder te doen. Om beter te zien: wat er gebeurt, wat er verschuift, en wat we misschien verliezen.</p>
-      <p>Een dashboard is daarin een hulpmiddel, geen doel. Het gaat er niet om een perfecte set KPI's te hebben. Het gaat erom dat de organisatie de vragen blijft stellen die het systeem zelf niet stelt.</p>
-      <p>Want als je alleen meet wat makkelijk meetbaar is, organiseer je precies dat gedrag. En de rest — zorgvuldigheid, autonomie, rechtvaardigheid, identiteit — verdwijnt niet ineens. Het verdampt langzaam, onzichtbaar, terwijl de dashboards groen blijven.</p>
-      <blockquote>De vraag is uiteindelijk niet wat AI kan. De vraag is: wat voor organisatie willen wij zijn, en wie mogen we blijven?</blockquote>
+      <div class="kern">
+        <p class="kern-label">Kernboodschap</p>
+        <p>AI nodigt uit tot versnellen: meer doen, sneller beslissen, efficiënter werken. Daardoor wordt een andere vaardigheid belangrijk: <strong>vertragen</strong>.</p>
+      </div>
+      <p>Niet om minder te doen, maar om beter te zien wat er gebeurt, wat er verschuift en wat verloren dreigt te gaan.</p>
+      <p>Een dashboard is daarbij een hulpmiddel en geen doel. Een perfecte set KPI's is niet nodig. Het gaat erom dat de organisatie de vragen blijft stellen die het systeem zelf niet stelt.</p>
+      <p>Wie alleen meet wat makkelijk meetbaar is, krijgt ook alleen dat gedrag. De rest, zoals zorgvuldigheid, autonomie, rechtvaardigheid en identiteit, verdwijnt niet ineens. Het slijt langzaam weg terwijl de dashboards groen blijven.</p>
+      <blockquote>Uiteindelijk gaat het niet om wat AI kan, maar om wat voor organisatie wij willen zijn en wie we daarin willen blijven.</blockquote>
       <h3>Wil je hiermee aan de slag?</h3>
       <p>Gebruik dit artikel als reflectiekader in je team of organisatie. Begin niet met technologie. Begin met de vraag: <em>waar willen wij ruimte houden, en voor wie?</em></p>
+      <p>Veel organisaties beginnen bij het verkeerde einde. Eerst de licenties (de toolset), dan een training in prompten (de skillset) en pas daarna, als er nog energie over is, de houding (de mindset). In een EY-presentatie over de toekomst van werk (Stroes, Grayler &amp; Reus, 2026) wordt gepleit voor de omgekeerde volgorde. Daar hoort het verschil bij tussen AI die los <em>bovenop</em> het bestaande werk wordt geplakt (<em>bolt-on</em>) en AI die in het werk zelf is ingebouwd (<em>built-in</em>). Dan gaat het niet meer over sneller typen of betere prompts. Dan gaat het over de vraag hoe werk en samenwerking tussen mensen en AI-agents er opnieuw uit komen te zien.</p>
 
      <h2 id="literatuur">Literatuur</h2>
       <ol>
@@ -379,15 +436,20 @@ permalink: /artikelen/verantwoord-ai-dashboard/
         <li>Buçinca, Z., Malaya, M.B. &amp; Gajos, K.Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. <em>Proceedings of the ACM on Human-Computer Interaction, 5</em>(CSCW1), Article 188, 1–21.</li>
         <li>Kahn, L., Probasco, E. &amp; Kinoshita, R. (2024). <em>AI Safety and Automation Bias: The Downside of Human-in-the-Loop.</em> Center for Security and Emerging Technology (CSET), Georgetown University.</li>
         <li>Corley, M.C. (2002). Nurse moral distress: A proposed theory and research agenda. <em>Nursing Ethics, 9</em>(6), 636–650.</li>
+        <li>EY (2025). <em>Work Reimagined Survey 2025: Can AI advance toward value if workforce tensions linger?</em> Ernst &amp; Young. <a href="https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey" target="_blank" rel="noopener">ey.com</a></li>
         <li>Foucault, M. (1977). <em>Discipline and Punish.</em> Pantheon Books.</li>
+        <li>Highberg (2026). <em>AI HR Maturity Benchmark 2026</em> (60 zelfbeoordelingen van HR-professionals, 55 organisaties in Nederland en Duitsland). Highberg.</li>
         <li>Illingworth, S. (2023–heden). <em>Slow AI.</em> Nieuwsbrief en curriculum over kritische AI-geletterdheid, waaronder onderzoek naar trait displacement bij professionals in zorg en leger. <a href="https://theslowai.substack.com" target="_blank" rel="noopener">theslowai.substack.com</a></li>
         <li>Mayer, A-S., van den Broek, E. &amp; Karačić, T. (2026). When Employees Are Held Accountable for AI-Generated Decisions. <em>Harvard Business Review</em>, 22 juli 2026.</li>
         <li>Obermeyer, Z., Powers, B., Vogeli, C. &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science, 366</em>(6464), 447–453.</li>
+        <li>Robinson, I. (2026, 11 november). What workers want to hand to AI, and what they want to keep. <em>Mercor Blog</em> (TaskNet). <a href="https://www.mercor.com/blog/what-workers-want-to-hand-to-ai-and-what-they-want-to-keep/" target="_blank" rel="noopener">mercor.com</a></li>
         <li>Rosenthal-von der Pütten, A.M. &amp; Sach, A. (2024). Michael is better than Mehmet: Exploring the perils of algorithmic biases and selective adherence to advice from automated decision support systems in hiring. <em>Frontiers in Psychology, 15</em>, Article 1416504.</li>
         <li>Shen, J.H. &amp; Tamkin, A. (2026). How AI Impacts Skill Formation. Anthropic Fellows Program. <em>arXiv:2601.20245.</em></li>
+        <li>Stroes, D., Grayler, S. &amp; Reus, P. (2026). <em>Preparing for an AI-driven future of work.</em> EY (presentatie).</li>
         <li>Susskind, D. (2026). Interview: 'Werk zal straks veel minder vanzelfsprekend zijn.' <em>Het Financieele Dagblad</em>, 24 juli 2026.</li>
         <li>Taylor, C. (1991). <em>The Ethics of Authenticity.</em> Harvard University Press.</li>
         <li>Weick, K.E. (1995). <em>Sensemaking in Organizations.</em> SAGE Publications.</li>
+        <li>Wiles, E., Krayer, L., Abbadi, M., Awasthi, U., Kennedy, R., Mishkin, P., Sack, D. &amp; Candelon, F. (2024). GenAI as an exoskeleton: Experimental evidence on knowledge workers using GenAI on new skills. Working paper, Boston University &amp; BCG Henderson Institute. <a href="http://www.emmawiles.com/storage/reskill.pdf" target="_blank" rel="noopener">pdf</a></li>
         <li>Xu, K., Shen, Y., Yan, L. &amp; Ren, Y. (2026). Cognitive Agency Surrender: Defending Epistemic Sovereignty via Scaffolded AI Friction. <em>arXiv:2603.21735.</em></li>
         <li>Ranganathan, A. &amp; Ye, X.M. / UC Berkeley Haas – HBR (2026). AI Doesn't Reduce Work—It Intensifies It.</li>
       </ol>
