@@ -1,0 +1,473 @@
+---
+layout: default
+lang: en
+title: "Not Faster, but Wiser"
+description: "On AI, the adoption illusion and what we should actually be measuring."
+permalink: /en/articles/not-faster-but-wiser/
+---
+
+<style>
+  /* Dashboard & vragenlijst specifieke stijlen */
+  :root {
+    --green: #3f6d4e; --green-bg: #e7f0ea;
+    --amber: #9c6b1f; --amber-bg: #f6ecd8;
+    --red-c: #a13d34; --red-bg: #f7e3e0;
+    --muted: #6b6255;
+  }
+  .callout { background:#f0ece4; border-left:4px solid #7a2e2e; padding:1rem 1.2rem; margin:1.5rem 0; border-radius:4px; }
+  .cases { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .case { padding:1rem 1.2rem; border-radius:6px; border:1px solid #ddd3c4; }
+  .case.mask { background:#f7e3e0; border-color:#e0b0ac; }
+  .case.embrace { background:#f6ecd8; border-color:#e0c88a; }
+  .case.complement { background:#e7f0ea; border-color:#9fe1cb; }
+  .case h4 { margin:0 0 .5rem; font-size:.9rem; }
+  .case p { margin:0; font-size:.9rem; }
+  .traits { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; margin:1.5rem 0; }
+  .trait { background:#f1ece3; border-radius:6px; padding:.9rem 1rem; }
+  .tname { font-weight:700; font-size:.85rem; margin-bottom:.4rem; }
+  .trait p { margin:0; font-size:.85rem; }
+  .niveaus-fig { margin:1.5rem 0; }
+  .niveaus-fig svg { width:100%; height:auto; display:block; }
+  .kern { background:#f0ece4; border-left:4px solid #7a2e2e; padding:1rem 1.2rem; margin:1.5rem 0; border-radius:4px; }
+  .kern .kern-label { font-family:'Helvetica Neue',Arial,sans-serif; font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:#7a2e2e; margin:0 0 .3rem; }
+  .kern p { margin:.3rem 0; }
+  .toelichting { font-size:.95rem; color:#444; border-top:1px solid #ddd3c4; padding-top:.6rem; margin-top:.6rem; }
+  /* Dashboard */
+  .dashboard { background:#faf7f2; border:1px solid #ddd3c4; border-radius:8px; padding:1.4rem; margin:2rem 0; font-family:'Helvetica Neue',Arial,sans-serif; }
+  .dashboard h4 { margin:0 0 .2rem; font-size:1rem; }
+  .dsub { font-size:.8rem; color:var(--muted); margin-bottom:1.2rem; }
+  .kpi-row { display:grid; grid-template-columns:repeat(4,1fr); gap:.7rem; margin-bottom:1.2rem; }
+  .kpi { border-radius:6px; padding:.7rem .8rem; text-align:center; }
+  .kpi.ok { background:var(--green-bg); }
+  .kpi.warn { background:var(--amber-bg); }
+  .kpi.alert { background:var(--red-bg); }
+  .kpi .label { font-size:.72rem; color:var(--muted); margin-bottom:.2rem; }
+  .kpi .value { font-size:1.4rem; font-weight:700; }
+  .kpi.ok .value { color:var(--green); }
+  .kpi.warn .value { color:var(--amber); }
+  .kpi.alert .value { color:var(--red-c); font-size:1rem; }
+  .kpi .thresh { font-size:.7rem; color:var(--muted); }
+  .metric-block { border-top:1px solid #ddd3c4; padding-top:.9rem; margin-top:.9rem; }
+  .mtitle { font-weight:700; font-size:.85rem; margin-bottom:.6rem; }
+  .bar-row { display:flex; align-items:center; gap:.6rem; margin-bottom:.45rem; font-size:.78rem; }
+  .bar-label { width:220px; flex-shrink:0; color:var(--muted); }
+  .bar-track { flex:1; height:8px; background:#e8e2d9; border-radius:4px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:4px; }
+  .bar-fill.good { background:var(--green); }
+  .bar-fill.warn { background:var(--amber); }
+  .bar-fill.bad { background:var(--red-c); }
+  .bar-val { width:50px; text-align:right; font-weight:600; }
+  .thresh-note { font-size:.72rem; color:var(--muted); margin-top:.3rem; }
+  .gates { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; }
+  .gate { font-size:.78rem; padding:.35rem .7rem; border-radius:4px; background:var(--green-bg); color:var(--green); border:1px solid #9fe1cb; }
+  .gate.missing { background:var(--red-bg); color:var(--red-c); border-color:#e0b0ac; }
+  .dash-source { font-size:.72rem; color:var(--muted); border-top:1px solid #ddd3c4; padding-top:.6rem; margin-top:.9rem; }
+  /* Vragenlijst */
+  .qgroup { margin:1.5rem 0; border:1px solid #ddd3c4; border-radius:6px; overflow:hidden; }
+  .qgroup-head { background:#f1ece3; padding:.7rem 1rem; font-weight:700; font-size:.85rem; }
+  table.q { width:100%; border-collapse:collapse; }
+  table.q tr { border-top:1px solid #e8e2d9; }
+  table.q td { padding:.65rem 1rem; vertical-align:top; font-size:.85rem; }
+  td.qscale { width:100px; text-align:center; }
+  .qid { display:inline-block; width:24px; font-weight:700; color:#7a2e2e; }
+  .scale-dots { display:flex; justify-content:space-between; gap:4px; }
+  .scale-dots span { width:22px; height:22px; border-radius:50%; border:1px solid #bbb; display:flex; align-items:center; justify-content:center; font-size:.7rem; color:#888; }
+  .scoring { display:grid; grid-template-columns:repeat(4,1fr); gap:.5rem; margin:1rem 0; }
+  .score-cell { padding:.7rem; border-radius:6px; font-size:.78rem; text-align:center; line-height:1.4; }
+  .s1 { background:var(--green-bg); color:var(--green); }
+  .s2 { background:var(--amber-bg); color:var(--amber); }
+  .s3 { background:#fff3e0; color:#a06000; }
+  .s4 { background:var(--red-bg); color:var(--red-c); }
+  @media (max-width:640px) {
+    .kpi-row { grid-template-columns:1fr 1fr; }
+    .traits { grid-template-columns:1fr; }
+    .bar-label { width:120px; font-size:.72rem; }
+    table.q td.qscale { display:block; text-align:left; }
+    .scoring { grid-template-columns:1fr 1fr; }
+  }
+</style>
+
+<section class="essay-page">
+  <article class="essay">
+
+    <header class="essay-header">
+      <h1>Not Faster, but Wiser</h1>
+      <p class="subtitle">On AI, the adoption illusion and what we should actually be measuring</p>
+      <p class="meta">Instituut voor Toegepaste Filosofie (Institute of Applied Philosophy) &nbsp;·&nbsp; <strong>Theme:</strong> AI, work &amp; organisation &nbsp;·&nbsp; <strong>Reading time:</strong> approx. 22–27 min</p>
+    </header>
+
+    <div class="essay-lead">
+      <p>AI changes the work, the professional and the organisation all at once. Usually only the work gets measured: how much faster, how much cheaper, how many fewer errors. This article looks at all three, and at what can disappear when the other two are left out of view. The key message: slowing down is a professional skill.</p>
+    </div>
+
+    <div class="essay-actions">
+      <button class="button" type="button" onclick="window.print()">Print article</button>
+      <a class="button" href="/artikelen/">Back to articles (Dutch)</a>
+    </div>
+
+    <nav class="essay-toc" aria-label="Contents">
+      <strong>In this article</strong>
+      <ol>
+        <li><a href="#adoption-illusion">The adoption illusion</a></li>
+        <li><a href="#identity">The identity question everyone skips</a></li>
+        <li><a href="#reflexes">Two reflexes</a></li>
+        <li><a href="#levels">Four levels</a></li>
+        <li><a href="#reactions">How people really respond to AI</a></li>
+        <li><a href="#slowai">Slow AI, and what AI does to your craftsmanship</a></li>
+        <li><a href="#changes">What AI really changes</a></li>
+        <li><a href="#practice">What does this look like in practice?</a></li>
+        <li><a href="#dashboard">The dashboard</a></li>
+        <li><a href="#missing">Three missing dimensions</a></li>
+        <li><a href="#questionnaire">The measurable questionnaire</a></li>
+        <li><a href="#slowing-down">Slowing down</a></li>
+        <li><a href="#references">References</a></li>
+      </ol>
+    </nav>
+
+    <section class="essay-body prose">
+
+      <h2 id="adoption-illusion">The adoption illusion</h2>
+      <p>Almost every organisation now uses AI. Very few know whether they are using it <em>well</em>. That is a different question from whether things are becoming more efficient or faster.</p>
+      <p>In hospitals, policy organisations and HR departments the pattern is the same. Use is high. Critical assessment of what comes out lags far behind. Most professionals work with the tools, but a much smaller share question the results.</p>
+      <p>This article calls that gap the <strong>adoption illusion</strong>. The more AI is used without critical judgement, the greater the risk. AI then stops supporting people and quietly takes over the judgement of those who know better.</p>
+      <p>The figures point the same way. In EY's survey (2025) of 15,000 employees, 88 per cent use AI at work. For what? Mainly to search and to summarise documents. Only 5 per cent use AI in a way that genuinely changes their work. And where the foundations in talent and culture are weak, the productivity gain falls short by more than 40 per cent.</p>
+      <p>The same holds for HR. Highberg (2026) uses a five-level scale. At level 1, an organisation is just starting with AI. At level 2, employees use AI individually, each for their own tasks. At level 3, teams do so together. At level 4, AI is built into HR processes that have been redesigned for the purpose. At level 5, AI runs through the entire HR function.</p>
+      <p>Sixty HR professionals in the Netherlands and Germany assessed their own organisations on that scale. The average came out at 2.5, against an ambition of 4.0. Most sat at level 2 (57 per cent), followed by level 3 (16 per cent) and level 4 (2 per cent). Nobody had reached level 5. Even so, almost three in four organisations want to reach level 4 or 5. About a third are prepared to change the organisation to get there. This is a small group assessing itself, so the result is mainly a signal. But it is a recognisable one: a great deal of ambition and little willingness to genuinely work differently.</p>
+      <p>The adoption illusion is therefore not a measurement problem but a thinking problem. Organisations measure what is easy to measure, such as use and time saved, and call it success. What stays out of view is that AI changes more than the work alone.</p>
+      <p>Three things change at once. The <strong>work</strong>: which tasks disappear, change or speed up. The <strong>professional</strong>: what happens to judgement, craftsmanship, autonomy and self-image. And the <strong>organisation</strong>: which norms, workloads, responsibilities and power relations result.</p>
+      <p>Most organisations measure only the work. Responsible use of AI requires all three. This article sets out how that can be done.</p>
+      <blockquote>If you only measure what is easy to measure, you organise precisely that behaviour.</blockquote>
+
+      <h2 id="identity">The identity question everyone skips</h2>
+      <p>AI programmes are almost always set up as a skills challenge. People learn to work with the tool, there is a training course, a few early adopters lead the way and everyone else follows. What is usually skipped is the question of <em>who you still are in this new work</em>.</p>
+      <p>Being able to perform a role is not the same as recognising yourself in it. Someone who has built their craft around judging and taking responsibility will not be enthused by a job that mostly consists of checking what an algorithm has already decided. That is not because it cannot be learned. It simply no longer fits who that person thought they were.</p>
+      <p>The economist Daniel Susskind describes something similar at the macro level. In South Korea, sixty per cent of the unemployed are highly educated, three times as many as in the United Kingdom. There are jobs, but not for what these people want to be after a demanding education. That is not a skills problem. It is an identity problem.</p>
+      <p>The same pattern is now playing out inside organisations. Usage figures can rise without anyone ever asking whether employees still recognise themselves in the work that is left.</p>
+      <p>It is visible at the level of tasks too. Mercor (Robinson, 2026) asked more than 200 professionals what they want to hand over to AI and what they want to keep. Keeping medical records? Gladly. Testing software? Fine. But mentoring a junior colleague or advising a client stays with them. The sample is small and the answers are self-reported, but the picture is telling: people do not draw the line at what AI can do. They draw it at what, for them, is their own work.</p>
+      <div class="callout"><strong>So the question is not only</strong> which skills people need to work with AI. Just as important: which identity are people offered in an organisation that is reorganising itself around AI, and who gets a say in that?</div>
+
+      <h2 id="reflexes">Two reflexes — and a choice</h2>
+      <p>Behind every AI initiative lies a choice that is rarely spoken aloud: use AI to do things faster, or to do the right things. Both are needed. Without a deliberate counterweight, the first usually wins.</p>
+      <p>Bad intentions play no part in this. Technology accelerates what is already there. Where speed becomes the norm, care recedes into the background, and where systems take the lead, responsibility shifts with them.</p>
+      <p>An instrument that guards against this is therefore not a technical control tool. It protects the <strong>moral space of professionals</strong>: the space to doubt, to deviate and to take responsibility.</p>
+
+      <h2 id="levels">Four levels: from symptom to meaning</h2>
+      <p>Assessing AI responsibly requires measuring differently. A model with four levels helps, running from directly visible output to the question of whether the right thing is still being done. Most organisations stall at the first level, while the most important questions lie higher up.</p>
+      <div class="niveaus-fig">
+        <svg viewBox="0 0 720 300" role="img" aria-labelledby="nvt nvd" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica Neue, Arial, sans-serif">
+          <title id="nvt">Four levels of measurement</title>
+          <desc id="nvd">A staircase with four steps: operational, tactical, strategic and normative. Most organisations measure only the bottom step.</desc>
+          <rect x="20" y="220" width="165" height="60" rx="4" fill="#e7f0ea" stroke="#3f6d4e"/>
+          <text x="102" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#2d4f39">1. Operational</text>
+          <text x="102" y="266" text-anchor="middle" font-size="12" fill="#2d4f39">What is happening?</text>
+          <rect x="195" y="165" width="165" height="115" rx="4" fill="#f6ecd8" stroke="#9c6b1f"/>
+          <text x="277" y="191" text-anchor="middle" font-size="15" font-weight="700" fill="#6e4a14">2. Tactical</text>
+          <text x="277" y="211" text-anchor="middle" font-size="12" fill="#6e4a14">Does professional</text>
+          <text x="277" y="226" text-anchor="middle" font-size="12" fill="#6e4a14">judgement hold?</text>
+          <rect x="370" y="110" width="165" height="170" rx="4" fill="#f0ece4" stroke="#8a7f6e"/>
+          <text x="452" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#4a4338">3. Strategic</text>
+          <text x="452" y="156" text-anchor="middle" font-size="12" fill="#4a4338">What are we building</text>
+          <text x="452" y="171" text-anchor="middle" font-size="12" fill="#4a4338">up, or wearing down?</text>
+          <rect x="545" y="55" width="155" height="225" rx="4" fill="#f3e3e3" stroke="#7a2e2e"/>
+          <text x="622" y="81" text-anchor="middle" font-size="15" font-weight="700" fill="#5a1f1f">4. Normative</text>
+          <text x="622" y="101" text-anchor="middle" font-size="12" fill="#5a1f1f">Are we still doing</text>
+          <text x="622" y="116" text-anchor="middle" font-size="12" fill="#5a1f1f">the right thing?</text>
+          <text x="102" y="206" text-anchor="middle" font-size="12" fill="#555">Most measure here</text>
+          <text x="360" y="25" text-anchor="middle" font-size="12" fill="#555">The higher the step, the less is measured</text>
+          <line x1="150" y1="40" x2="590" y2="40" stroke="#999" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#999"/></marker></defs>
+        </svg>
+      </div>
+
+      <h3>1. Operational — what is happening?</h3>
+      <p>Does the system work? How often does it contain errors? How much time does it save? Organisations already measure this, and rightly so. But a low error rate says little if critical judgement is disappearing in the meantime. Watch for <em>workslop</em> too: AI output of insufficient quality that has to be corrected by hand, so that the promised time saving drains away after all. Many organisations get stuck at this level. In 77 per cent of the organisations in Highberg's HR benchmark (2026), impact measurement goes no further than what employees themselves report as a benefit.</p>
+
+      <h3>2. Tactical — does professional judgement hold?</h3>
+      <p>Do people still deviate from AI advice? Do they dare to correct it? Where does the time saving go? This is where the first risks arise that do not stand out immediately. In borderline cases, professionals trust their own judgement less, precisely when it is needed most. And the time AI frees up is rarely turned into space. It evaporates into extra tasks.</p>
+      <p>And what do people themselves want to do with that time? In the same study, 38 per cent want to spend it on work they enjoy. Only 22 per cent want to do more of the same work with it, and 15 per cent want to work fewer hours (Robinson, 2026). So for most people, more volume is not what time savings are for.</p>
+
+      <h3>3. Strategic — what are we building up, or wearing down?</h3>
+      <p>Are professionals still developing? Is there room to learn the trade? AI takes over routine tasks, and routine tasks are exactly how people learn their craft. What looks efficient today may turn out tomorrow to be a shortage of expertise, one that only becomes visible when the system fails.</p>
+
+      <h3>4. Normative — are we still doing the right thing?</h3>
+      <p>This level is measured least and matters most. Does AI contribute to fairness? Does professional judgement stay in charge? Professionals sometimes know exactly what the right decision is, but feel they have no room to take it, because the system or pressure from the organisation stands in the way. This is known as <em>moral distress</em>, and it is considered an important predictor of staff turnover.</p>
+
+      <h2 id="reactions">How people really respond to AI</h2>
+      <p>People do not all respond to AI in the same way. How they respond determines whether adoption strengthens something or undermines it, and that difference lies not in the people themselves but in the structure around them.</p>
+      <p>Three situations from research at a bank, a consumer goods company and a biotechnology company show how the same technology leads to very different responses. In all three (Mayer et al., 2026), the way the work was organised determined what happened: whether there was room to learn, to doubt and to correct.</p>
+
+      <div class="cases">
+        <div class="case mask">
+          <h4>Masking — a German bank (2019–2025)</h4>
+          <p><strong>Structure:</strong> a system made loan decisions fully automatically. Staff at the counter could not override them, but they did have to justify them. The system's explanation consisted of a few technical points. A customer with no outstanding loans and a steady income could still be rejected as &lsquo;unstable&rsquo;.</p>
+          <p><strong>Response:</strong> afraid of losing their credibility as experts, the staff did not dare admit their confusion. They cited familiar banking reasons, such as a weak credit history or stricter income requirements because of inflation, even though these were not the basis of the decision.</p>
+          <p><strong>Effect:</strong> customers left the conversation confused, noticed the employee's uncertainty and sometimes moved to another bank. Because customers stayed away, the staff also received no feedback that would let them do better.</p>
+        </div>
+        <div class="case embrace">
+          <h4>Embracing — a global consumer goods company (2018–2022)</h4>
+          <p><strong>Structure:</strong> in-house recruiters were given an AI tool that predicted candidates' suitability from personality and performance data of former employees. Hiring managers had been questioning their selections for years.</p>
+          <p><strong>Response:</strong> the recruiters saw the tool as evidence and showed scores and graphs in their briefings. Managers, however, did not know what to make of them: is a score of 59 good or bad? Worried that an interpretation of their own would undermine the apparent objectivity, the recruiters built the explanation into the system itself.</p>
+          <p><strong>Effect:</strong> the system became easier to understand, but the recruiters' work disappeared from view. Managers credited the AI, even though the recruiters had chosen the benchmarks and redesigned the visualisations.</p>
+        </div>
+        <div class="case complement">
+          <h4>Complementing — a biotechnology company (2021–2023)</h4>
+          <p><strong>Structure:</strong> an AI machine sorted seeds by quality. The seed experts no longer made the first decisions, but they operated the machine and could inspect the image data. Next to the sorting line, the company set up its own imaging lab and gave them time to study individual seeds.</p>
+          <p><strong>Response:</strong> the experts compared the system's classifications with their own observations and found that the model used subtle patterns they had not used themselves. They recorded these in shared image libraries with a vocabulary of their own. They also met the developers every week, and supply chain managers consulted them daily.</p>
+          <p><strong>Effect:</strong> instead of vaguely pointing to &lsquo;colour differences&rsquo;, they could explain what a pattern meant for crop emergence and which cleaning method suited a batch. Their role shifted from making decisions to giving decisions meaning.</p>
+        </div>
+      </div>
+
+      <p>What separates the three situations is not the character of the employees but what the organisation gave them. Only the seed experts had access to the data, time to investigate and a learning loop with developers and colleagues. For the recruiters, their own contribution stayed invisible. For the bank staff, feedback was missing altogether. That is why measuring whether AI is used is not enough. There must also be a place where people can learn, doubt and correct. Mayer et al. (2026) draw three lessons from this for leaders: create learning opportunities between employees and the people they are accountable to, make interpretation a recognised form of expertise, and make critical questioning of AI decisions an expected and rewarded task.</p>
+
+      <h2 id="slowai">Slow AI, and what AI does to your craftsmanship</h2>
+      <p>AI does not only change tasks. The qualities people use to make decisions can shift too: empathy, a sense of responsibility, critical thinking and confidence in their own judgement.</p>
+      <p>Research among professionals in healthcare and the military, where a wrong decision means disaster rather than inconvenience, shows how this works. Five mechanisms play a part:</p>
+
+      <div class="traits">
+        <div class="trait"><div class="tname">Distance</div><p>Someone working with AI no longer decides directly about a person or a situation, but about what the system says about them. A patient becomes a risk score, a job applicant a ranking. The distance from the consequences grows without it feeling as though anything has changed.</p></div>
+        <div class="trait"><div class="tname">Abstraction</div><p>AI condenses a situation into scores, labels and categories. What does not fit the model, such as context, exceptions and doubt, drops away. You then reason about the summary, no longer about the situation itself.</p></div>
+        <div class="trait"><div class="tname">Presumed inferiority</div><p>The more often the system is right, the smaller your own confidence becomes — until you stop contradicting it.</p></div>
+        <div class="trait"><div class="tname">The extra party</div><p>There is now a system in the room to consult, to agree with, or to blame. The weight of a choice is spread out.</p></div>
+        <div class="trait"><div class="tname">Scapegoating</div><p>As long as there is a system in the loop, there is always something else to hold responsible. Responsibility does not disappear — it just no longer feels like yours.</p></div>
+      </div>
+
+      <p>None of the five feels dramatic in the moment. There is no point at which anyone notices they are changing, only a slow shift, one easy decision at a time. That is why the adoption illusion is so hard to recognise: the dashboard stays green while this happens.</p>
+      <p>Sam Illingworth, a professor in Scotland, calls the opposing stance <strong>Slow AI</strong>: knowing when to use AI and when to leave it alone. His own phrasing is more forceful: <em>&ldquo;Knowing when to use AI and when to leave it the hell alone.&rdquo;</em> That sounds simple, but it demands deliberate choices, and organisations that keep speeding up leave little room for them.</p>
+      <p>Recent research among developers learning a new programming language, partly with and partly without AI (Shen &amp; Tamkin, 2026), shows what is at stake. The group with AI scored on average seventeen per cent lower on comprehension. With three ways of working, that difference disappeared: using AI only for conceptual questions while continuing to code yourself, treating AI as a tutor rather than a contractor, and accepting AI output only once you understand why it is right. What the three have in common is that the thinking effort stayed with the human. Those who left everything to AI were the fastest and learned the least.</p>
+      <div class="kern">
+        <p class="kern-label">Key concept: the exoskeleton effect</p>
+        <p>AI makes you temporarily better than you are, but leaves no lasting capability behind. Performance with AI therefore says nothing about what someone can do without it. The dashboard measures this with the <em>unaided baseline</em>: what still works without AI?</p>
+      </div>
+      <p>An experiment by the Boston Consulting Group shows the same thing. Consultants without a data science background carried out programming, statistics and forecasting tasks, with and without ChatGPT (Wiles et al., 2024). With AI they scored much higher, by up to 49 percentage points on programming. The researchers speak of an <strong>exoskeleton effect</strong>: AI makes you temporarily stronger than you are. But when the AI was taken away, no demonstrable knowledge had stuck. On the knowledge questions, the consultants did no better than the group that had never worked with AI. One caveat: those who had worked with AI were also more likely to think ChatGPT could solve things it could not. That finding is still exploratory. What stands is this: being able to show something with AI is not the same as being able to do it.</p>
+      <blockquote>Would this work next time without AI as well?</blockquote>
+      <p>The question can be asked personally and as an organisation. If the answer is no, AI has been used to avoid learning.</p>
+
+      <h2 id="changes">What AI really changes</h2>
+      <p>AI does not only change what people do. It also changes what counts as <em>good work</em>.</p>
+      <p>When systems are almost always right, people unlearn how to make sense of complex situations themselves. When speed becomes the yardstick, care gradually disappears, not through a decision but because it is no longer taken for granted. And what the system treats as normal becomes, over time, the norm. This is not a future scenario. It is already happening.</p>
+      <p>This is therefore not a technical issue, but one of organisational development, professionalism and personal formation. A dashboard that only measures use is too limited for it.</p>
+
+      <h2 id="practice">What does this look like in practice?</h2>
+      <p>In HR departments, policy organisations and implementing bodies, the same patterns recur under different names.</p>
+      <p>An HR professional wants to go against an AI selection score but feels there is no room to do so. A policy adviser doubts a model's output and lacks the words to say so. A recommendation is adopted without objection, not because everyone agrees with it, but because the model says the same. And an absenteeism analysis is treated as fact, when it is a prediction.</p>
+      <p>The most recognisable pattern may be this: AI makes faster reporting possible, but the time freed up is filled with more policy, more reports and more accountability.</p>
+      <div class="kern">
+        <p class="kern-label">Key message</p>
+        <p><strong>Efficiency does not create breathing space, but intensification.</strong></p>
+        <p>This is in line with research by Ranganathan and Ye (2026): people who work with AI do not work less but more.</p>
+      </div>
+      <p>The question is not whether this also happens in your organisation, but whether it is already being noticed.</p>
+
+      <h2 id="dashboard">The Responsible AI Adoption Dashboard</h2>
+      <p>The dashboard below shows not how much AI is used, but <em>how</em>. The figures are illustrative; the structure can be applied directly.</p>
+
+      <div class="dashboard">
+        <h4>Responsible AI Adoption Dashboard</h4>
+        <div class="dsub">Not how much — but how is AI used?</div>
+
+        <div class="kpi-row">
+          <div class="kpi warn"><div class="label">AI literacy</div><div class="value">61%</div><div class="thresh">threshold: &gt;70%</div></div>
+          <div class="kpi ok"><div class="label">Augmentation ratio</div><div class="value">72%</div><div class="thresh">above threshold</div></div>
+          <div class="kpi ok"><div class="label">Human override rate</div><div class="value">34%</div><div class="thresh">healthy: 20–50%</div></div>
+          <div class="kpi alert"><div class="label">Bias alert</div><div class="value">ACTIVE</div><div class="thresh">action required</div></div>
+        </div>
+
+        <div class="metric-block">
+          <div class="mtitle">Quality of use</div>
+          <div class="bar-row"><div class="bar-label">Direct acceptance (no check)</div><div class="bar-track"><div class="bar-fill bad" style="width:61%"></div></div><div class="bar-val">61% ↑</div></div>
+          <div class="bar-row"><div class="bar-label">Scaffolding (asks about assumptions)</div><div class="bar-track"><div class="bar-fill warn" style="width:27%"></div></div><div class="bar-val">27%</div></div>
+          <div class="bar-row"><div class="bar-label">Active verification</div><div class="bar-track"><div class="bar-fill good" style="width:48%"></div></div><div class="bar-val">48%</div></div>
+          <div class="thresh-note">Threshold: direct acceptance &lt;40% · scaffolding &gt;50%</div>
+        </div>
+
+        <div class="metric-block">
+          <div class="mtitle">Human ownership</div>
+          <div class="bar-row"><div class="bar-label">Override rate</div><div class="bar-track"><div class="bar-fill good" style="width:34%"></div></div><div class="bar-val">34%</div></div>
+          <div class="bar-row"><div class="bar-label">Documented rationale for overrides</div><div class="bar-track"><div class="bar-fill good" style="width:79%"></div></div><div class="bar-val">79%</div></div>
+          <div class="bar-row"><div class="bar-label">Staff who actively inform AI</div><div class="bar-track"><div class="bar-fill good" style="width:68%"></div></div><div class="bar-val">68%</div></div>
+        </div>
+
+        <div class="metric-block">
+          <div class="mtitle">Professional judgement</div>
+          <div class="bar-row"><div class="bar-label">Unaided baseline (without AI)</div><div class="bar-track"><div class="bar-fill warn" style="width:58%"></div></div><div class="bar-val">58%</div></div>
+          <div class="bar-row"><div class="bar-label">Metacognitive calibration</div><div class="bar-track"><div class="bar-fill good" style="width:71%"></div></div><div class="bar-val">71%</div></div>
+          <div class="thresh-note">Alarm if unaided baseline &lt;50% — cognitive erosion</div>
+        </div>
+
+        <div class="metric-block">
+          <div class="mtitle">Fairness &amp; bias</div>
+          <div class="bar-row"><div class="bar-label">Gender disparity</div><div class="bar-track"><div class="bar-fill bad" style="width:18%"></div></div><div class="bar-val">18% ⚠</div></div>
+          <div class="bar-row"><div class="bar-label">Ethnic disparity</div><div class="bar-track"><div class="bar-fill good" style="width:11%"></div></div><div class="bar-val">11%</div></div>
+          <div class="bar-row"><div class="bar-label">Age disparity</div><div class="bar-track"><div class="bar-fill good" style="width:6%"></div></div><div class="bar-val">6%</div></div>
+          <div class="thresh-note">Threshold: &gt;15% per dimension = STOP</div>
+        </div>
+
+        <div class="metric-block">
+          <div class="mtitle">Level of AI use (after Highberg, 2026)</div>
+          <div class="thresh-note">1 start · 2 individual · 3 team · 4 redesigned processes · 5 AI-native. Aim: not just more use at level 2, but the step to level 4, with room to learn, doubt and correct.</div>
+        </div>
+
+        <div class="metric-block">
+          <div class="mtitle">Slow AI Gates</div>
+          <div class="gates">
+            <div class="gate">Gate 1 · Intention</div>
+            <div class="gate">Gate 2 · Transparency</div>
+            <div class="gate">Gate 3 · Accountability</div>
+            <div class="gate missing">Gate 4 · Normative review — ⚠ not carried out this quarter</div>
+          </div>
+        </div>
+
+        <div class="dash-source">Thresholds based on: Obermeyer et al. (bias 15%) · Slow AI / Illingworth · Cognitive Agency Surrender, Xu et al. 2026 · CSET automation bias (2024) — figures illustrative</div>
+      </div>
+
+      <h2 id="missing">Three missing dimensions</h2>
+      <p>The dashboard measures behaviour. Anyone who wants an honest picture needs to add three dimensions that AI tools do not record themselves, and that make the difference between a green score and a healthy organisation.</p>
+
+      <h3>1. The adoption illusion as an indicator in its own right</h3>
+      <p>The gap between direct acceptance and scaffolding deserves a place of its own. An organisation with 80% use and 15% scaffolding has a bigger problem than one with 50% use and 45% scaffolding.</p>
+
+      <h3>2. Psychological safety to deviate</h3>
+      <p>An override rate of 34% says nothing if people do not feel safe to deviate. That is a question of culture, not of systems, and that is precisely why it is missing from almost every dashboard.</p>
+
+      <h3>3. Moral distress as an early signal</h3>
+      <p>Knowing what is right but being unable to do it because of the system's constraints is considered an important predictor of staff turnover. No AI platform records this. Only a direct question to professionals shows where moral space is under pressure.</p>
+
+      <h2 id="questionnaire">The measurable questionnaire: Responsible AI use</h2>
+      <p>This questionnaire translates the dashboard's domains, including the three missing dimensions and the identity question, into concrete questions. It is intended for anonymous use each quarter, takes ten to fifteen minutes and yields a score per domain.</p>
+      <p style="font-size:.9rem; color:var(--muted);">Answer each question on a scale from 1 (never / not at all) to 5 (always / completely). There are no right or wrong answers. The result is meant as a team conversation, not as an assessment of individuals.</p>
+
+      <div class="qgroup">
+        <div class="qgroup-head">Domain A — Quality of use (adoption illusion index)</div>
+        <table class="q">
+          <tr><td class="qtext"><span class="qid">A1</span>When I use an AI tool for a substantive task, I critically assess the output before doing anything with it.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">A2</span>I ask myself which assumptions or patterns underlie an AI recommendation, instead of simply adopting the final advice.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">A3</span>When I save time by using AI, I use that space for depth or reflection — not just for <em>more</em> tasks.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">A4</span>I can say for which types of task I do <em>not</em> use AI — and why.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        </table>
+      </div>
+
+      <div class="qgroup">
+        <div class="qgroup-head">Domain B — Human ownership (override &amp; accountability)</div>
+        <table class="q">
+          <tr><td class="qtext"><span class="qid">B1</span>When I disagree with an AI recommendation, I actually deviate from it — and I record that.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">B2</span>I feel responsible for the outcome of a decision that was (partly) supported by AI.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">B3</span>I know who in my organisation can be held to account if an AI system makes a mistake or produces an unfair result.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        </table>
+      </div>
+
+      <div class="qgroup">
+        <div class="qgroup-head">Domain C — Psychological safety</div>
+        <table class="q">
+          <tr><td class="qtext"><span class="qid">C1</span>I feel free to challenge an AI recommendation, even if others in my team have already adopted it.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">C2</span>In my team it is normal to voice doubts about an AI result — without being seen as slow or difficult.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">C3</span>My manager appreciates it when I critically question an AI suggestion, even if this takes more time.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        </table>
+      </div>
+
+      <div class="qgroup">
+        <div class="qgroup-head">Domain D — Professional judgement &amp; craftsmanship</div>
+        <table class="q">
+          <tr><td class="qtext"><span class="qid">D1</span>I can still carry out complex analyses in my field independently — without AI — at the level I could two years ago.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">D2</span>I know when my own judgement is more reliable than an AI result — and I dare to act on it.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">D3</span>I periodically and deliberately carry out tasks without AI support, to keep my own frame of reference sharp.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">D4</span>If I use AI for a task now, I would be able to do that task without AI next time.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">D5</span>I know the limits and margins of error of the AI tools I use, and I do not blindly trust the system on tasks outside my own expertise.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        </table>
+      </div>
+
+      <div class="qgroup">
+        <div class="qgroup-head">Domain E — Moral distress &amp; normative space</div>
+        <table class="q">
+          <tr><td class="qtext"><span class="qid">E1</span>There are situations in my work where I know what the right decision is, but the AI system or pressure from the organisation prevents me from making it.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">E2</span>If I feel an AI recommendation turns out unfairly for a client, colleague or citizen, I have the means to address it.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">E3</span>In my organisation there is room to ask normative questions about AI — about fairness, values and whom the system serves.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        </table>
+      </div>
+
+      <div class="qgroup">
+        <div class="qgroup-head">Domain F — Slow AI Gates (deliberate choice)</div>
+        <table class="q">
+          <tr><td class="qtext"><span class="qid">F1</span>Before a new AI system is deployed in my team, we explicitly discuss what we are using it <em>for</em> — and what we are not.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">F2</span>AI output in my work process is explainable — I can (or know who can) explain how a recommendation came about.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">F3</span>There are fixed moments when my team evaluates its use of AI — not only technically, but also on values and effects on people.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">F4</span>When AI saves me time, that time goes into quality, reflection or human contact and not only into more output.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        </table>
+      </div>
+
+      <div class="qgroup">
+        <div class="qgroup-head">Domain G — Identity and recognition (new)</div>
+        <table class="q">
+          <tr><td class="qtext"><span class="qid">G1</span>I still recognise myself in the work that remains after AI has taken over part of my tasks.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">G2</span>I have had a say in how my role is changing because of AI, rather than simply being told.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">G3</span>My expertise is visibly recognised, even when AI produces the visible end result.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+          <tr><td class="qtext"><span class="qid">G4</span>In my role, essential human tasks, such as mentoring juniors, building relationships and high-impact decisions, explicitly stay with people.</td><td class="qscale"><span class="scale-dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></td></tr>
+        </table>
+      </div>
+
+      <h3>Scoring guide — per domain (average across questions)</h3>
+      <div class="scoring">
+        <div class="score-cell s1">4.0 – 5.0<br>✓ Healthy — keep monitoring</div>
+        <div class="score-cell s2">3.0 – 3.9<br>⚠ Attention — discuss in team</div>
+        <div class="score-cell s3">2.0 – 2.9<br>⚡ Risk — action required</div>
+        <div class="score-cell s4">&lt; 2.0<br>✗ Critical — stop and reconsider</div>
+      </div>
+      <p style="font-size:.85rem;">Adoption illusion index = (A1+A2) − (A3+A4) — the higher the difference, the greater the gap between use and critical judgement.<br>
+      Moral distress alarm: E1 ≥ 3.5 combined with E2 ≤ 2.5 = increased risk of turnover; raise it for discussion straight away.</p>
+      <p>The questionnaire does not give a verdict but <strong>material for conversation</strong>. It is not the average score that counts, but the pattern. Where do domains differ? Who consistently scores lower on moral distress or identity? Which team has a high override rate but little psychological safety?</p>
+
+      <h2>Five questions that say more than any KPI</h2>
+      <ol>
+        <li>Where do we measure use — and do we call that success?
+          <div class="toelichting">This question tests the adoption illusion: use says nothing about quality, learning or judgement. The EY survey (2025) shows that 88 per cent use AI, while only 5 per cent say it genuinely changes their work. At Highberg (2026), 77 per cent of organisations do not measure beyond what employees themselves experience as a benefit. If the answer to this question is &ldquo;only use&rdquo;, the other three dimensions are missing.</div></li>
+        <li>Where does saved time evaporate into more work instead of more space?</li>
+        <li>Where are people learning their trade less well — because AI does it for them?</li>
+        <li>Where is the human dimension coming under pressure — without anyone saying so out loud?</li>
+        <li>Do people still recognise themselves in the work that remains, or have we offered them a job without giving them a place?</li>
+      </ol>
+
+      <h2 id="slowing-down">Slowing down as a professional skill</h2>
+      <div class="kern">
+        <p class="kern-label">Key message</p>
+        <p>AI invites us to speed up: do more, decide faster, work more efficiently. That makes a different skill important: <strong>slowing down</strong>.</p>
+      </div>
+      <p>Not to do less, but to see better what is happening, what is shifting and what is at risk of being lost.</p>
+      <p>A dashboard is a tool in this, not a goal. A perfect set of KPIs is not needed. What matters is that the organisation keeps asking the questions the system does not ask itself.</p>
+      <p>If you only measure what is easy to measure, you also get only that behaviour. The rest, such as care, autonomy, fairness and identity, does not vanish overnight. It wears away slowly while the dashboards stay green.</p>
+      <blockquote>In the end it is not about what AI can do, but about what kind of organisation we want to be and who we want to remain within it.</blockquote>
+      <h3>Want to get started?</h3>
+      <p>Use this article as a reflection framework in your team or organisation. Do not start with technology. Start with the question: <em>where do we want to keep space, and for whom?</em></p>
+      <p>Many organisations start at the wrong end. First the licences (the toolset), then training in prompting (the skillset) and only after that, if there is any energy left, the attitude (the mindset). An EY presentation on the future of work (Stroes, Grayler &amp; Reus, 2026) argues for the reverse order. It also distinguishes between AI that is stuck on top of existing work (<em>bolt-on</em>) and AI that is built into the work itself (<em>built-in</em>). The question is then no longer about faster typing or better prompts. It is about how work, and collaboration between people and AI agents, will look once it has been rethought.</p>
+
+      <h2 id="references">References</h2>
+      <ol>
+        <li>Acemoglu, D. &amp; Restrepo, P. (2022). Tasks, automation, and the rise in US wage inequality. <em>Econometrica, 90</em>(5), 1973–2016.</li>
+        <li>Austin, W., Lemermeyer, G., Goldberg, L., Bergum, V. &amp; Johnson, M.S. (2005). Moral distress in healthcare practice: The situation of nurses. <em>HEC Forum, 17</em>(1), 33–48.</li>
+        <li>Buçinca, Z., Malaya, M.B. &amp; Gajos, K.Z. (2021). To trust or to think: Cognitive forcing functions can reduce overreliance on AI in AI-assisted decision-making. <em>Proceedings of the ACM on Human-Computer Interaction, 5</em>(CSCW1), Article 188, 1–21.</li>
+        <li>Corley, M.C. (2002). Nurse moral distress: A proposed theory and research agenda. <em>Nursing Ethics, 9</em>(6), 636–650.</li>
+        <li>EY (2025). <em>Work Reimagined Survey 2025: Can AI advance toward value if workforce tensions linger?</em> Ernst &amp; Young. <a href="https://www.ey.com/en_gl/insights/workforce/work-reimagined-survey" target="_blank" rel="noopener">ey.com</a></li>
+        <li>Foucault, M. (1977). <em>Discipline and Punish.</em> Pantheon Books.</li>
+        <li>Highberg (2026). <em>AI HR Maturity Benchmark 2026</em> (60 self-assessments by HR professionals, 55 organisations in the Netherlands and Germany). Highberg.</li>
+        <li>Illingworth, S. (2025–present). <em>Slow AI.</em> Newsletter and curriculum on critical AI literacy, including research on trait displacement among professionals in healthcare and the military. <a href="https://theslowai.substack.com" target="_blank" rel="noopener">theslowai.substack.com</a></li>
+        <li>Kahn, L., Probasco, E. &amp; Kinoshita, R. (2024). <em>AI Safety and Automation Bias: The Downside of Human-in-the-Loop.</em> Center for Security and Emerging Technology (CSET), Georgetown University.</li>
+        <li>Mayer, A.-S., Van den Broek, E. &amp; Karačić, T. (2026, 22 July). When Employees Are Held Accountable for AI-Generated Decisions. <em>Harvard Business Review.</em> <a href="https://hbr.org/2026/07/when-employees-are-held-accountable-for-ai-generated-decisions" target="_blank" rel="noopener">hbr.org</a></li>
+        <li>Obermeyer, Z., Powers, B., Vogeli, C. &amp; Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. <em>Science, 366</em>(6464), 447–453.</li>
+        <li>Ranganathan, A. &amp; Ye, X.M. (2026). AI Doesn't Reduce Work—It Intensifies It. <em>Harvard Business Review</em> (UC Berkeley Haas).</li>
+        <li>Robinson, I. (2026, 11 November). What workers want to hand to AI, and what they want to keep. <em>Mercor Blog</em> (TaskNet). <a href="https://www.mercor.com/blog/what-workers-want-to-hand-to-ai-and-what-they-want-to-keep/" target="_blank" rel="noopener">mercor.com</a></li>
+        <li>Rosenthal-von der Pütten, A.M. &amp; Sach, A. (2024). Michael is better than Mehmet: Exploring the perils of algorithmic biases and selective adherence to advice from automated decision support systems in hiring. <em>Frontiers in Psychology, 15</em>, Article 1416504.</li>
+        <li>Shen, J.H. &amp; Tamkin, A. (2026). How AI Impacts Skill Formation. Anthropic Fellows Program. <em>arXiv:2601.20245.</em></li>
+        <li>Stroes, D., Grayler, S. &amp; Reus, P. (2026). <em>Preparing for an AI-driven future of work.</em> EY (presentation).</li>
+        <li>Susskind, D. (2026, 24 July). Interview: &lsquo;Werk zal straks veel minder vanzelfsprekend zijn&rsquo; [Work will soon be far less self-evident]. <em>Het Financieele Dagblad.</em></li>
+        <li>Taylor, C. (1991). <em>The Ethics of Authenticity.</em> Harvard University Press.</li>
+        <li>Weick, K.E. (1995). <em>Sensemaking in Organizations.</em> SAGE Publications.</li>
+        <li>Wiles, E., Krayer, L., Abbadi, M., Awasthi, U., Kennedy, R., Mishkin, P., Sack, D. &amp; Candelon, F. (2024). GenAI as an exoskeleton: Experimental evidence on knowledge workers using GenAI on new skills. Working paper, Boston University &amp; BCG Henderson Institute. <a href="http://www.emmawiles.com/storage/reskill.pdf" target="_blank" rel="noopener">pdf</a></li>
+        <li>Xu, K., Shen, Y., Yan, L. &amp; Ren, Y. (2026). Cognitive Agency Surrender: Defending Epistemic Sovereignty via Scaffolded AI Friction. <em>arXiv:2603.21735.</em></li>
+      </ol>
+    </section>
+
+    <div class="essay-actions">
+      <button class="button" type="button" onclick="window.print()">Print article</button>
+      <a class="button" href="/artikelen/verantwoord-ai-dashboard/">Lees in het Nederlands</a>
+    </div>
+
+  </article>
+</section>
